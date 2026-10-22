@@ -2,6 +2,7 @@ package figures;
 
 import geometry.Point2;
 import rendering.DrawingContext;
+import java.util.Objects;
 
 /** STUDENTUPPGIFT: en cirkel med centrum och positiv, ändlig radie. */
 public final class Circle implements Figure {
@@ -10,7 +11,10 @@ public final class Circle implements Figure {
 
   /** Skapar cirkeln. Null och ogiltig radie ska avvisas. */
   public Circle(Point2 center, double radius) {
-  // TODO: etablera ett giltigt tillstånd.
+    Objects.requireNonNull(center);
+    if (!Double.isFinite(radius) || radius <= 0) {
+      throw new IllegalArgumentException("Radie måste vara positiv och ändlig.");
+    }    
     this.radius = radius;
     this.center = center;
   }
