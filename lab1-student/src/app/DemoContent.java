@@ -2,6 +2,8 @@ package app;
 
 import figures.Figure;
 import figures.Line;
+import figures.Rectangle;
+import figures.Square;
 import figures.Circle;
 import geometry.Point2;
 import java.util.List;
@@ -17,6 +19,8 @@ public final class DemoContent {
     return List.of(
         new Line(new Point2(70, 80), new Point2(300, 80)),
         new Line(new Point2(70, 80), new Point2(70, 260)),
-        new Circle(new Point2(250, 250), 50));
+        new Circle(new Point2(250, 250), 50),
+        new Rectangle(new Point2(100, 100), 100, 60),
+        new Square(new Point2(400, 400), 70));
   }
 }
