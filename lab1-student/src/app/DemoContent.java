@@ -2,6 +2,7 @@ package app;
 
 import figures.Figure;
 import figures.Line;
+import figures.Circle;
 import geometry.Point2;
 import java.util.List;
 
@@ -15,6 +16,7 @@ public final class DemoContent {
     // Lägg till egna cirklar, rektanglar och kvadrater när de är implementerade.
     return List.of(
         new Line(new Point2(70, 80), new Point2(300, 80)),
-        new Line(new Point2(70, 80), new Point2(70, 260)));
+        new Line(new Point2(70, 80), new Point2(70, 260)),
+        new Circle(new Point2(250, 250), 50));
   }
 }
