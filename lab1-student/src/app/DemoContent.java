@@ -23,6 +23,7 @@ public final class DemoContent {
 				new Circle(new Point2(250, 250), 50),
 				new Rectangle(new Point2(100, 100), 100, 60),
 				new Square(new Point2(400, 400), 70),
-				new Triangle(new Point2(450,150 ), new Point2(450, 300), new Point2(700, 175)));
+				new Triangle(new Point2(450,150 ), new Point2(450, 300), new Point2(700, 175)),
+				new Triangle(new Point2(0, 0), new Point2(50, 40), new Point2(40, 140)));
 	}
 }

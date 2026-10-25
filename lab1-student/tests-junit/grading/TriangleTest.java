@@ -13,4 +13,12 @@ public class TriangleTest {
 		assertThrows(IllegalArgumentException.class, () -> 
 		new Triangle(new Point2(0, 0), new Point2(0, 0), new Point2(1, 1)));
 	}
+
+	@Test
+	@DisplayName("Triangel: getCenter")
+	void centerTest() {
+		Triangle triangle = new Triangle(new Point2(0, 0), new Point2(50, 40), new Point2(40, 140));
+		Point2 center = triangle.getCenter();
+		assertEquals(center, new Point2(30, 60));
+	}
 }
