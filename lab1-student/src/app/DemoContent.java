@@ -10,17 +10,17 @@ import java.util.List;
 
 /** Här sätter gruppen ihop sin första hårdkodade ritning. */
 public final class DemoContent {
-    private DemoContent() {
-    }
+	private DemoContent() {
+	}
 
-    public static List<Figure> create() {
-        // List.of skapar här en lista som inte kan ändras.
-        // Lägg till egna cirklar, rektanglar och kvadrater när de är implementerade.
-        return List.of(
-                new Line(new Point2(70, 80), new Point2(300, 80)),
-                new Line(new Point2(70, 80), new Point2(70, 260)),
-                new Circle(new Point2(250, 250), 50),
-                new Rectangle(new Point2(100, 100), 100, 60),
-                new Square(new Point2(400, 400), 70));
-    }
+	public static List<Figure> create() {
+		// List.of skapar här en lista som inte kan ändras.
+		// Lägg till egna cirklar, rektanglar och kvadrater när de är implementerade.
+		return List.of(
+				new Line(new Point2(70, 80), new Point2(300, 80)),
+				new Line(new Point2(70, 80), new Point2(70, 260)),
+				new Circle(new Point2(250, 250), 50),
+				new Rectangle(new Point2(100, 100), 100, 60),
+				new Square(new Point2(400, 400), 70));
+	}
 }
