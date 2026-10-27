@@ -31,7 +31,7 @@ public final class CircleTool implements Tool {
 	@Override
 	public void released(Point2 point) {
 		Objects.requireNonNull(point);
-		if (!(center == null)) {
+		if (center != null) {
 			double radius = center.distance(point);
 			if (radius > 0) {
 				document.add(new Circle(center, radius));
