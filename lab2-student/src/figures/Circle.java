@@ -2,27 +2,39 @@ package figures;
 
 import geometry.Point2;
 import rendering.DrawingContext;
+import java.util.Objects;
 
-/** Ersätt denna platshållare med din egen Circle från labb 1.
- * Lägg sedan till move enligt Figure-kontraktet. Se Line för ett färdigt exempel.
- */
+/** STUDENTUPPGIFT: en cirkel med centrum och positiv, ändlig radie. */
 public final class Circle implements Figure {
+	private double radius;
+	private Point2 center;
+
+	/** Skapar cirkeln. Null och ogiltig radie ska avvisas. */
 	public Circle(Point2 center, double radius) {
-		throw new UnsupportedOperationException("LABB2: kopiera din egen Circle från labb 1.");
+		Objects.requireNonNull(center);
+
+		if (!Double.isFinite(radius) || radius <= 0) {
+			throw new IllegalArgumentException("Radie måste vara positiv och ändlig.");
+		}
+
+		this.radius = radius;
+		this.center = center;
 	}
 
 	@Override
 	public void draw(DrawingContext context) {
-		throw new UnsupportedOperationException("LABB2: kopiera din egen Circle.draw från labb 1.");
-	}
-
-	@Override
-	public void move(double dx, double dy) {
-		throw new UnsupportedOperationException("LABB2: implementera Circle.move.");
+		context.circle(center, radius);
 	}
 
 	@Override
 	public Point2 getCenter() {
-		throw new UnsupportedOperationException("LABB: implementera getCenter från geometrin.");
+		return center;
+	}
+	
+	@Override
+	public void move(double dx, double dy) {
+		Point2 nextCenter = center.translated(dx, dy);
+		center = nextCenter;
 	}
 }
+

@@ -1,5 +1,7 @@
 package tools;
 
+import java.util.Objects;
+
 import figures.Circle;
 import geometry.Point2;
 import model.DrawingDocument;
@@ -28,7 +30,14 @@ public final class CircleTool implements Tool {
 
 	@Override
 	public void released(Point2 point) {
-		throw new UnsupportedOperationException("LABB2: implementera CircleTool.released.");
+		Objects.requireNonNull(point);
+		if (!(center == null)) {
+			double radius = center.distance(point);
+			if (radius > 0) {
+				document.add(new Circle(center, radius));
+			}
+		}
+		cancel();
 	}
 
 	@Override

@@ -1,5 +1,7 @@
 package geometry;
 
+import java.util.Objects;
+
 /** Oföränderligt koordinatvärde, y växer nedåt på ritytan. */
 public record Point2(double x, double y) {
 	public Point2 {
@@ -9,7 +11,8 @@ public record Point2(double x, double y) {
 
 	/** Euklidiskt avstånd; punkterna ändras inte. Null avvisas. */
 	public double distance(Point2 other) {
-		throw new UnsupportedOperationException("LABB2: implementera Point2.distance.");
+		Objects.requireNonNull(other);
+		return Math.hypot(x - other.x, y - other.y);
 	}
 
 	public Point2 translated(double dx, double dy) {
