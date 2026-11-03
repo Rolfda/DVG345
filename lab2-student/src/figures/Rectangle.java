@@ -10,10 +10,10 @@ import rendering.DrawingContext;
  * bredd och höjd. Båda måtten ska vara positiva och ändliga.
  */
 public final class Rectangle implements Figure {
-	private Point2 topLeft;
-	private Point2 topRight;
-	private Point2 bottomLeft;
-	private Point2 bottomRight;
+	private Point2 A;
+	private Point2 B;
+	private Point2 C;
+	private Point2 D;
     //private double width;
     //private double height;
 
@@ -28,35 +28,35 @@ public final class Rectangle implements Figure {
 
 		//this.width = width;
 		//this.height = height;
-		this.topLeft = topLeft;
-		bottomLeft = new Point2(topLeft.x(), topLeft.y() + height);
-		topRight = new Point2(topLeft.x() + width, topLeft.y());
-		bottomRight = new Point2(bottomLeft.x() + width, topRight.y() + height);
+		this.A = topLeft;
+		C = new Point2(topLeft.x(), topLeft.y() + height);
+		B = new Point2(topLeft.x() + width, topLeft.y());
+		D = new Point2(C.x() + width, B.y() + height);
 	}
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.line(topLeft, topRight);
-		context.line(topLeft, bottomLeft);
-		context.line(topRight, bottomRight);
-		context.line(bottomLeft, bottomRight);
+		context.line(A, B);
+		context.line(A, C);
+		context.line(B, D);
+		context.line(C, D);
 	}
 
 	@Override
 	public Point2 getCenter() {
-		return topLeft.midpoint(bottomRight);
+		return A.midpoint(D);
 	}
 
 	@Override
 	public void move(double dx, double dy) {
-	Point2 nextTopLeft = topLeft.translated(dx, dy);
-	Point2 nextTopRight = topRight.translated(dx, dy);
-	Point2 nextBottomLeft = bottomLeft.translated(dx, dy);
-	Point2 nextBottomRight = bottomRight.translated(dx, dy);
+	Point2 nextA = A.translated(dx, dy);
+	Point2 nextTopRight = B.translated(dx, dy);
+	Point2 nextBottomLeft = C.translated(dx, dy);
+	Point2 nextBottomRight = D.translated(dx, dy);
 
-	topLeft = nextTopLeft;
-	topRight = nextTopRight;
-	bottomLeft = nextBottomLeft;
-	bottomRight = nextBottomRight;
+	A = nextA;
+	B = nextTopRight;
+	C = nextBottomLeft;
+	D = nextBottomRight;
 	}
 }
