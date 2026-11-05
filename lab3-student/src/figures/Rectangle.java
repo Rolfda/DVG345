@@ -55,7 +55,7 @@ public final class Rectangle implements Figure {
 	public void rotate(double radians){
 		rotate(radians, getCenter());
 	}
-	
+
 	@Override 
 	public void rotate(double radians, Point2 pivot){
 		Objects.requireNonNull(pivot);
