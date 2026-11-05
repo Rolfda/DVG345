@@ -5,6 +5,7 @@ import rendering.DrawingContext;
 import java.util.Objects;
 
 public class Triangle implements Figure {
+	private Point2[] vertices;
 	private Point2 A;
 	private Point2 B;
 	private Point2 C;
@@ -17,7 +18,12 @@ public class Triangle implements Figure {
 		if (Math.abs(det(A, B, C)) < 0.000001) {
 			throw new IllegalArgumentException();
 		}
-		
+
+		vertices = new Point2[3];		
+		vertices[0] = A;
+		vertices[1] = B;
+		vertices[2] = C;
+			
 		this.A = A;
 		this.B = B;
 		this.C = C;
