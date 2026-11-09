@@ -58,8 +58,8 @@ public final class Rectangle implements Figure {
 
 	@Override 
 	public void rotate(double radians, Point2 pivot){
-		Objects.requireNonNull(pivot);
-		if(!Double.isFinite(radians)) throw new IllegalArgumentException();
+		//Objects.requireNonNull(pivot);
+		//if(!Double.isFinite(radians)) throw new IllegalArgumentException();
 
 		Point2[] next = new Point2[4];
 
