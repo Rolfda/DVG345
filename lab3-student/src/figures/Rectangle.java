@@ -1,5 +1,6 @@
 package figures;
 
+import java.util.Arrays;
 import java.util.Objects;
 
 import geometry.Point2;
@@ -10,12 +11,7 @@ import rendering.DrawingContext;
  * bredd och höjd. Båda måtten ska vara positiva och ändliga.
  */
 public final class Rectangle implements Figure {
-	private Point2 A;
-	private Point2 B;
-	private Point2 C;
-	private Point2 D;
-    //private double width;
-    //private double height;
+	private Point2[] vertices;
 
 	/** Skapar rektangeln. Även de beräknade hörnen måste vara ändliga. */
 	public Rectangle(Point2 topLeft, double width, double height) {
@@ -26,47 +22,52 @@ public final class Rectangle implements Figure {
 			throw new IllegalArgumentException();
 		}
 
-		//this.width = width;
-		//this.height = height;
-		this.A = topLeft;
-		C = new Point2(topLeft.x(), topLeft.y() + height);
-		B = new Point2(topLeft.x() + width, topLeft.y());
-		D = new Point2(C.x() + width, B.y() + height);
+		vertices = new Point2[4];
+		vertices[0] = topLeft;
+		vertices[1] = new Point2(topLeft.x() + width, topLeft.y());
+		vertices[3] = new Point2(topLeft.x(), topLeft.y() + height);
+		vertices[2] = new Point2(vertices[3].x() + width, vertices[1].y() + height);
 	}
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.line(A, B);
-		context.line(A, C);
-		context.line(B, D);
-		context.line(C, D);
+		context.polygon(Arrays.asList(vertices));
 	}
 
 	@Override
 	public Point2 getCenter() {
-		return A.midpoint(D);
+		return vertices[0].midpoint(vertices[2]);
 	}
 
 	@Override
 	public void move(double dx, double dy) {
-	Point2 nextA = A.translated(dx, dy);
-	Point2 nextTopRight = B.translated(dx, dy);
-	Point2 nextBottomLeft = C.translated(dx, dy);
-	Point2 nextBottomRight = D.translated(dx, dy);
+		Point2[] next = new Point2[4];
 
-	A = nextA;
-	B = nextTopRight;
-	C = nextBottomLeft;
-	D = nextBottomRight;
+		for (int i = 0; i < next.length; i++) {
+			next[i] = vertices[i].translated(dx, dy);
+		}
+		for (int i = 0; i < next.length; i++) {
+			vertices[i] = next[i];
+		}
 	}
 
 	@Override 
 	public void rotate(double radians){
-
+		rotate(radians, getCenter());
 	}
 	
 	@Override 
 	public void rotate(double radians, Point2 pivot){
+		Objects.requireNonNull(pivot);
+		if(!Double.isFinite(radians)) throw new IllegalArgumentException();
 
+		Point2[] next = new Point2[4];
+
+		for (int i = 0; i < next.length; i++) {
+			next[i] = vertices[i].rotated(radians, pivot);
+		}
+		for (int i = 0; i < next.length; i++) {
+			vertices[i] = next[i];
+		}
 	}
 }

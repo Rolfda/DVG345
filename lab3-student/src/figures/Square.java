@@ -30,11 +30,11 @@ public final class Square implements Figure {
 
 	@Override 
 	public void rotate(double radians){
-
+		rectangle.rotate(radians);
 	}
 	
 	@Override 
 	public void rotate(double radians, Point2 pivot){
-
+		rectangle.rotate(radians, pivot);
 	}
 }

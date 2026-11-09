@@ -26,16 +26,22 @@ public record Point2(double x, double y) {
 	/** Tillhandahållen punktrotation; ändrar aldrig den gamla punkten. */
 	public Point2 rotated(double radians, Point2 pivot) {
 		java.util.Objects.requireNonNull(pivot, "pivot");
+
 		if (!Double.isFinite(radians))
 			throw new IllegalArgumentException("Vinkeln måste vara ändlig.");
+		
 		if (radians == 0 || equals(pivot))
 			return this;
+		
 		double dx = x - pivot.x;
 		double dy = y - pivot.y;
+		
 		if (!Double.isFinite(dx) || !Double.isFinite(dy))
 			throw new IllegalArgumentException("För stora relativa koordinater.");
+		
 		double cosine = Math.cos(radians);
 		double sine = Math.sin(radians);
+		
 		return new Point2(pivot.x + dx * cosine - dy * sine,
 				pivot.y + dx * sine + dy * cosine);
 	}

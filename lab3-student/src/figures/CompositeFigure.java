@@ -1,8 +1,10 @@
 package figures;
 
 import geometry.Point2;
+import geometry.TransformChecks;
 import rendering.DrawingContext;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Sammansättning i världskoordinater. Strukturen är fast efter konstruktion;
@@ -22,26 +24,48 @@ public final class CompositeFigure implements Figure {
 
 	@Override
 	public void draw(DrawingContext context) {
-		throw new UnsupportedOperationException("LABB3: implementera Composite.draw.");
+		for (Figure figure : parts) {
+			figure.draw(context);
+		}
 	}
 
 	@Override
 	public void move(double dx, double dy) {
-		throw new UnsupportedOperationException("LABB3: implementera Composite.move.");
+		for (Figure figure : parts) {
+			TransformChecks.translation(figure, dx, dy);
+		}
+		for (Figure figure : parts) {
+			figure.move(dx, dy);
+		}
 	}
 
 	@Override
 	public Point2 getCenter() {
-		throw new UnsupportedOperationException("LABB3: implementera gruppens getCenter.");
+		double x = 0;
+		double y = 0;
+
+		for (Figure figure : parts) {
+			x += figure.getCenter().x()/parts.size();
+			y += figure.getCenter().y()/parts.size();
+		}
+		return new Point2(x, y);
 	}
 
 	@Override
 	public void rotate(double radians) {
-		throw new UnsupportedOperationException("LABB3: implementera gruppens rotation kring eget centrum.");
+		rotate(radians, getCenter());
 	}
 
 	@Override
 	public void rotate(double radians, Point2 pivot) {
-		throw new UnsupportedOperationException("LABB3: implementera gemensam pivot och delegation.");
+		Objects.requireNonNull(pivot);
+		if(!Double.isFinite(radians)) throw new IllegalArgumentException();
+
+		for (Figure figure : parts) {
+			TransformChecks.rotation(figure, radians, pivot);
+		}
+		for (Figure figure : parts) {
+			figure.rotate(radians, pivot);
+		}
 	}
 }

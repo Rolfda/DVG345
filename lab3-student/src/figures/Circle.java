@@ -37,15 +37,18 @@ public final class Circle implements Figure {
 		center = nextCenter;
 	}
 
-
 	@Override 
 	public void rotate(double radians){
-
+		rotate(radians, center);
 	}
 	
 	@Override 
 	public void rotate(double radians, Point2 pivot){
-
+		Objects.requireNonNull(pivot);
+		if(!Double.isFinite(radians)) throw new IllegalArgumentException();
+		
+		Point2 nextCenter = center.rotated(radians, pivot);
+		center = nextCenter;
 	}
 }
 

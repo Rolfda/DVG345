@@ -14,7 +14,25 @@ public final class Groups {
 	 * Koordinater ändras inte. Dokumentets replace validerar den nya strukturen.
 	 */
 	public static void group(DrawingDocument document, Selection selection) {
-		throw new UnsupportedOperationException("LABB3: implementera gruppering.");
+		int index = 0;
+		List<Figure> parts = new ArrayList<>();
+		List<Figure> result = new ArrayList<>();
+		
+		for (Figure figure : document.figures()) {
+			if (selection.contains(figure)) {
+				index = result.size();
+				parts.add(figure);
+			} else {
+				result.add(figure);
+			}
+		}
+		if (parts.size() < 2) return;
+
+		var compositeFigure = new CompositeFigure(parts);
+		result.add(index, compositeFigure);
+		document.replace(result);
+		selection.clear();
+		selection.toggle(compositeFigure);
 	}
 
 	/**
@@ -26,6 +44,29 @@ public final class Groups {
 	 * Dokumentet ändras med replace först när hela nästa toppnivålista är byggd.
 	 */
 	public static void ungroup(DrawingDocument document, Selection selection) {
-		throw new UnsupportedOperationException("LABB3: implementera uppdelning.");
+		List<Figure> result = new ArrayList<>();
+		List<Figure> parts;
+		List<Figure> nextSelection = new ArrayList<>();
+
+		for (Figure figure : document.figures()) {
+			if (selection.contains(figure)) {
+				parts = figure.parts();
+				if (parts.isEmpty()) {
+					result.add(figure);
+					nextSelection.add(figure);
+				} else {
+					result.addAll(parts);
+					nextSelection.addAll(parts);
+				}
+			} else {
+				result.add(figure);
+			}
+		}
+
+		document.replace(result);
+		selection.clear();
+		for (Figure figure : nextSelection) {
+			selection.toggle(figure);
+		}
 	}
 }
