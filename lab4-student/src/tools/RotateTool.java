@@ -1,5 +1,9 @@
 package tools;
 
+import java.util.List;
+
+import commands.History;
+import commands.RotateCommand;
 import geometry.Point2;
 import model.DrawingDocument;
 import model.Selection;
@@ -13,9 +17,11 @@ import rendering.DrawingContext;
 public final class RotateTool implements Tool {
 	private final DrawingDocument document;
 	private final RotationGesture gesture;
+	private final History history;
 
-	public RotateTool(DrawingDocument document, Selection selection) {
+	public RotateTool(DrawingDocument document, Selection selection, History history) {
 		this.document = document;
+		this.history = history;
 		gesture = new RotationGesture(document, selection);
 	}
 
@@ -26,28 +32,24 @@ public final class RotateTool implements Tool {
 
 	@Override
 	public void dragged(Point2 point) {
-		if (!gesture.active())
-			return;
-		double delta = gesture.advance(point);
-		if (delta == 0)
-			return;
-		try {
-			gesture.target().rotate(delta, gesture.pivot());
-			document.changed();
-		} catch (RuntimeException ex) {
-			cancel();
-			throw ex;
-		}
+		gesture.advance(point);
 	}
 
 	@Override
 	public void released(Point2 point) {
-		try {
-			dragged(point);
-		} finally {
-			cancel();
-		}
+		if (!gesture.active())
+			return;
+
+		gesture.advance(point);
+		var target = gesture.target();
+		var pivot = gesture.pivot();
+		double radians = gesture.radians();
+		cancel();
+		
+		if (radians != 0)
+			history.execute(new RotateCommand(document, target, radians, pivot));
 	}
+
 
 	@Override
 	public void cancel() {
@@ -56,6 +58,28 @@ public final class RotateTool implements Tool {
 
 	@Override
 	public void drawPreview(DrawingContext context) {
+		if (!gesture.active())
+			return;
+
+		double radians = gesture.radians();
+		var pivot = gesture.pivot();
+
+		gesture.target().draw(new DrawingContext() {
+			@Override
+			public void line(Point2 a, Point2 b) {
+				context.line(a.rotated(radians, pivot), b.rotated(radians, pivot));
+			}
+
+			@Override
+			public void circle(Point2 center, double radius) {
+				context.circle(center.rotated(radians, pivot), radius);
+			}
+
+			@Override
+			public void polygon(List<Point2> vertices) {
+				context.polygon(vertices.stream().map(p -> p.rotated(radians, pivot)).toList());
+			}
+		});
 		gesture.drawGuide(context);
 	}
 }

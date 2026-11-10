@@ -1,5 +1,7 @@
 package tools;
 import figures.Figure;
+import commands.History;
+import commands.MoveCommand;
 import geometry.HitTest;
 import geometry.Point2;
 import model.DrawingDocument;
@@ -12,12 +14,15 @@ import rendering.DrawingContext;
 public final class MoveTool implements Tool {
 	private final DrawingDocument document;
 	private final Selection selection;
+	private final History history;
 	private Figure target;
 	private Point2 last;
+	private Point2 start;
 
-	public MoveTool(DrawingDocument document, Selection selection) {
+	public MoveTool(DrawingDocument document, Selection selection, History history) {
 		this.document = document;
 		this.selection = selection;
+		this.history = history;
 	}
 
 	@Override
@@ -36,21 +41,26 @@ public final class MoveTool implements Tool {
 		if (extend)
 			target = null;
 		last = point;
+		start = point;
 	}
 
 	@Override
 	public void dragged(Point2 point) {
-		if (target != null) {
-			target.move(point.x() - last.x(), point.y() - last.y());
-			document.changed();
-		}
 		last = point;
 	}
 
 	@Override
 	public void released(Point2 point) {
-		dragged(point);
-		cancel();
+		try {
+			if (target != null) {
+				double dx = point.x() - start.x();
+				double dy = point.y() - start.y();
+				if (dx != 0 || dy != 0)
+					history.execute(new MoveCommand(document, target, dx, dy));
+			}
+		} finally {
+			cancel();
+		}
 	}
 
 	@Override
@@ -60,5 +70,25 @@ public final class MoveTool implements Tool {
 
 	@Override
 	public void drawPreview(DrawingContext context) {
+		if (target != null) {
+			double dx = last.x() - start.x();
+			double dy = last.y() - start.y();
+			target.draw(new DrawingContext() {
+				@Override
+				public void line(Point2 a, Point2 b) {
+					context.line(a.translated(dx, dy), b.translated(dx, dy));
+				}
+
+				@Override
+				public void polygon(java.util.List<Point2> vertices) {
+					context.polygon(vertices.stream().map(p -> p.translated(dx, dy)).toList());
+				}
+
+				@Override
+				public void circle(Point2 center, double radius) {
+					context.circle(center.translated(dx, dy), radius);
+				}
+			});
+		}
 	}
 }

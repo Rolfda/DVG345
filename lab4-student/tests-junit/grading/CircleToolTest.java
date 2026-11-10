@@ -14,7 +14,7 @@ public class CircleToolTest
   void preview()
     {
     var document = new model.DrawingDocument(List.of());
-    var tool = new tools.CircleTool(document);
+    var tool = new tools.CircleTool(document, new commands.History());
     tool.pressed(new Point2(10, 10), false);
     tool.dragged(new Point2(13, 14));
     assertTrue(document.figures().isEmpty());
@@ -27,7 +27,7 @@ public class CircleToolTest
   void cancel()
     {
     var document = new model.DrawingDocument(List.of());
-    var tool = new tools.CircleTool(document);
+    var tool = new tools.CircleTool(document, new commands.History());
     tool.pressed(new Point2(10, 10), false);
     tool.dragged(new Point2(20, 20));
     tool.cancel();
@@ -39,7 +39,7 @@ public class CircleToolTest
   void zeroRadius()
     {
     var document = new model.DrawingDocument(List.of());
-    var tool = new tools.CircleTool(document);
+    var tool = new tools.CircleTool(document, new commands.History());
     tool.pressed(new Point2(10, 10), false);
     tool.released(new Point2(10, 10));
     assertTrue(document.figures().isEmpty());

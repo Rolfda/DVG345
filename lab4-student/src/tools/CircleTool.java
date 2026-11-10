@@ -1,8 +1,9 @@
 package tools;
 
 import java.util.Objects;
-
 import figures.Circle;
+import commands.History;
+import commands.AddCommand;
 import geometry.Point2;
 import model.DrawingDocument;
 import rendering.DrawingContext;
@@ -10,11 +11,13 @@ import rendering.DrawingContext;
 /** Centrum vid nedtryckning, radie från avståndet till aktuell musposition. */
 public final class CircleTool implements Tool {
 	private final DrawingDocument document;
+	private final History history;
 	private Point2 center;
 	private Point2 end;
 
-	public CircleTool(DrawingDocument document) {
+	public CircleTool(DrawingDocument document, History history) {
 		this.document = document;
+		this.history = history;
 	}
 
 	@Override
@@ -34,7 +37,7 @@ public final class CircleTool implements Tool {
 		if (center != null) {
 			double radius = center.distance(point);
 			if (radius > 0) {
-				document.add(new Circle(center, radius));
+				history.execute(new AddCommand(document, new Circle(center, radius)));
 			}
 		}
 		cancel();
