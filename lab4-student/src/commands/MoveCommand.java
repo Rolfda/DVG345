@@ -25,11 +25,13 @@ public final class MoveCommand implements Command {
 
 	@Override
 	public void execute() {
-		throw new UnsupportedOperationException("LABB4: implementera MoveCommand.execute.");
+		figure.move(dx, dy);
+		document.changed();
 	}
 
 	@Override
 	public void undo() {
-		throw new UnsupportedOperationException("LABB4: implementera MoveCommand.undo.");
+		figure.move(-dx, -dy);
+		document.changed();
 	}
 }

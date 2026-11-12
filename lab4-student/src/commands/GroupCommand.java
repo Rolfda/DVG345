@@ -36,11 +36,23 @@ public final class GroupCommand implements Command {
 
 	@Override
 	public void execute() {
-		throw new UnsupportedOperationException("LABB4: implementera execute");
+		if (after == null) {
+			if (split == true) 
+				Groups.ungroup(document, selection);
+			else 
+				Groups.group(document, selection);
+		
+			after = document.figures();
+			selectedAfter = selection.figures();		
+		} else {
+			document.replace(after);
+			select(selectedAfter);
+		}
 	}
 
 	@Override
 	public void undo() {
-		throw new UnsupportedOperationException("LABB4: implementera undo");
+		document.replace(before);
+		select(selectedBefore);
 	}
 }

@@ -31,11 +31,13 @@ public final class RotateCommand implements Command {
 
 	@Override
 	public void execute() {
-		throw new UnsupportedOperationException("LABB4: implementera RotateCommand.execute.");
+		figure.rotate(radians, pivot);
+		document.changed();
 	}
 
 	@Override
 	public void undo() {
-		throw new UnsupportedOperationException("LABB4: implementera RotateCommand.undo.");
+		figure.rotate(-radians, pivot);
+		document.changed();
 	}
 }

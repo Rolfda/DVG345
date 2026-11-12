@@ -9,22 +9,34 @@ public final class History {
 	private final Deque<Command> redoStack = new ArrayDeque<>();
 
 	public void execute(Command command) {
-		throw new UnsupportedOperationException("LABB4: implementera execute");
+		command.execute();
+		undoStack.push(command);
+		redoStack.clear();
 	}
 
 	public void undo() {
-		throw new UnsupportedOperationException("LABB4: implementera undo");
+		if (undoStack.isEmpty()) return;
+
+		Command command = undoStack.peek();
+		command.undo();
+		undoStack.pop();
+		redoStack.push(command);
 	}
 
 	public void redo() {
-		throw new UnsupportedOperationException("LABB4: implementera redo");
+		if (redoStack.isEmpty()) return;
+
+		Command command = redoStack.peek();
+		command.execute();
+		redoStack.pop();
+		undoStack.push(command);
 	}
 
 	public int undoCount() {
-		throw new UnsupportedOperationException("LABB4: implementera undoCount");
+		return undoStack.size();
 	}
 
 	public int redoCount() {
-		throw new UnsupportedOperationException("LABB4: implementera redoCount");
+		return redoStack.size();
 	}
 }
