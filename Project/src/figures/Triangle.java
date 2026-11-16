@@ -60,9 +60,6 @@ public class Triangle implements Figure {
 	
 	@Override 
 	public void rotate(double radians, Point2 pivot){
-		//Objects.requireNonNull(pivot);
-		//if(!Double.isFinite(radians)) throw new IllegalArgumentException();
-
 		Point2[] next = new Point2[3];
 
 		for (int i = 0; i < next.length; i++) {
