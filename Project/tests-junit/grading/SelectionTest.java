@@ -17,7 +17,7 @@ public class SelectionTest
   private record EqualFigure(int value) implements Figure
     {
     public Point2 getCenter() { return new Point2(value,0); }
-    public void draw(DrawingContext context) { context.circle(getCenter(),1); }
+    public void draw(DrawingContext context) { context.circle(getCenter(),1, 1f); }
     public void move(double dx,double dy) { throw new UnsupportedOperationException(); }
     public void rotate(double radians) { throw new UnsupportedOperationException(); }
     public void rotate(double radians,Point2 pivot) { throw new UnsupportedOperationException(); }

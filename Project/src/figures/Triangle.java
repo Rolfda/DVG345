@@ -8,12 +8,18 @@ import rendering.DrawingContext;
 
 public class Triangle implements Figure {
 	private Point2[] vertices;
-	
+	private float lineWeight;
+
 	public Triangle(Point2 A, Point2 B, Point2 C) {
+		this(A, B, C, 1f);
+	}
+
+	public Triangle(Point2 A, Point2 B, Point2 C, float lineWeight) {
 		Objects.requireNonNull(A);
 		Objects.requireNonNull(B);
 		Objects.requireNonNull(C);
-
+		
+		if (lineWeight <= 0) throw new IllegalArgumentException("line weight");
 		if (Math.abs(det(A, B, C)) < 0.000001) {
 			throw new IllegalArgumentException();
 		}
@@ -22,6 +28,7 @@ public class Triangle implements Figure {
 		vertices[0] = A;
 		vertices[1] = B;
 		vertices[2] = C;
+		this.lineWeight = lineWeight;
 	}
 
 	private double det(Point2 A, Point2 B, Point2 C) {
@@ -30,7 +37,7 @@ public class Triangle implements Figure {
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.polygon(Arrays.asList(vertices));
+		context.polygon(Arrays.asList(vertices), lineWeight);
 	}
 
 	@Override

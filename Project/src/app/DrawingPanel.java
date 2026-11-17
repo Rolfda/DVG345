@@ -28,7 +28,7 @@ public final class DrawingPanel extends JPanel {
 		this.document = document;
 		this.selection = selection;
 		setBackground(Color.WHITE);
-		setPreferredSize(new Dimension(720, 480));
+		setPreferredSize(new Dimension(1920, 1080));
 		document.addListener(this::repaint);
 		MouseAdapter mouse = new MouseAdapter() {
 			private Point2 point(MouseEvent event) {

@@ -122,8 +122,8 @@ public final class RotationGesture {
 	public void drawGuide(DrawingContext context) {
 		if (!active())
 			return;
-		context.line(pivot.translated(-5, 0), pivot.translated(5, 0));
-		context.line(pivot.translated(0, -5), pivot.translated(0, 5));
-		context.line(pivot, pointer);
+		context.line(pivot.translated(-5, 0), pivot.translated(5, 0), 1f);
+		context.line(pivot.translated(0, -5), pivot.translated(0, 5),1f);
+		context.line(pivot, pointer,1f);
 	}
 }

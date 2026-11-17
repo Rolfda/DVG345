@@ -9,7 +9,11 @@ public final class Square implements Figure {
 
 	/** Skapar kvadraten. Null avvisas; även beräknade hörn ska vara ändliga. */
 	public Square(Point2 topLeft, double side) {
-		rectangle = new Rectangle(topLeft, side, side);
+		rectangle = new Rectangle(topLeft, side, side, 1f);
+	}
+
+	public Square(Point2 topLeft, double side, float lineWeight) {
+		rectangle = new Rectangle(topLeft, side, side, lineWeight);
 	}
 
 	@Override

@@ -75,18 +75,18 @@ public final class MoveTool implements Tool {
 			double dy = last.y() - start.y();
 			target.draw(new DrawingContext() {
 				@Override
-				public void line(Point2 a, Point2 b) {
-					context.line(a.translated(dx, dy), b.translated(dx, dy));
+				public void line(Point2 a, Point2 b, float lineWeight) {
+					context.line(a.translated(dx, dy), b.translated(dx, dy), lineWeight);
 				}
 
 				@Override
-				public void polygon(java.util.List<Point2> vertices) {
-					context.polygon(vertices.stream().map(p -> p.translated(dx, dy)).toList());
+				public void polygon(java.util.List<Point2> vertices, float lineWidth) {
+					context.polygon(vertices.stream().map(p -> p.translated(dx, dy)).toList(), lineWidth);
 				}
 
 				@Override
-				public void circle(Point2 center, double radius) {
-					context.circle(center.translated(dx, dy), radius);
+				public void circle(Point2 center, double radius, float lineWidth) {
+					context.circle(center.translated(dx, dy), radius, lineWidth);
 				}
 			});
 		}

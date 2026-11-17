@@ -12,13 +12,18 @@ import rendering.DrawingContext;
  */
 public final class Rectangle implements Figure {
 	private Point2[] vertices;
+	private float lineWeight;
 
 	/** Skapar rektangeln. Även de beräknade hörnen måste vara ändliga. */
 	public Rectangle(Point2 topLeft, double width, double height) {
+		this(topLeft, width, height,1f);
+	}
+
+	public Rectangle(Point2 topLeft, double width, double height, float lineWeight) {
 		Objects.requireNonNull(topLeft);
 
 		if (width <= 0 || height <= 0 || !Double.isFinite(topLeft.x() + width) ||
-			!Double.isFinite(topLeft.y() + height)) {
+			!Double.isFinite(topLeft.y() + height) || lineWeight <= 0) {
 			throw new IllegalArgumentException();
 		}
 
@@ -27,11 +32,13 @@ public final class Rectangle implements Figure {
 		vertices[1] = new Point2(topLeft.x() + width, topLeft.y());
 		vertices[3] = new Point2(topLeft.x(), topLeft.y() + height);
 		vertices[2] = new Point2(vertices[3].x() + width, vertices[1].y() + height);
+		this.lineWeight = lineWeight;
 	}
+
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.polygon(Arrays.asList(vertices));
+		context.polygon(Arrays.asList(vertices), lineWeight);
 	}
 
 	@Override

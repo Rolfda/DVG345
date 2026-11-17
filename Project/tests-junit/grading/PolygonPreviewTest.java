@@ -21,9 +21,9 @@ public class PolygonPreviewTest
     var polygons = new ArrayList<List<Point2>>();
     tool.drawPreview(new DrawingContext()
       {
-      public void line(Point2 a,Point2 b) { fail("Preview ska bevara polygonoperationen."); }
-      public void circle(Point2 c,double radius) { fail("Fel ritoperation."); }
-      public void polygon(List<Point2> vertices) { polygons.add(List.copyOf(vertices)); }
+      public void line(Point2 a,Point2 b,float lineWidth) { fail("Preview ska bevara polygonoperationen."); }
+      public void circle(Point2 c,double radius, float lineWidth) { fail("Fel ritoperation."); }
+      public void polygon(List<Point2> vertices, float lineWidth) { polygons.add(List.copyOf(vertices)); }
       });
     assertEquals(1,polygons.size());
     assertEquals(java.util.Set.of(new Point2(25,27),new Point2(65,27),new Point2(65,57),new Point2(25,57)),

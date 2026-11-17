@@ -8,16 +8,23 @@ import java.util.Objects;
 public final class Line implements Figure {
 	private Point2 start;
 	private Point2 end;
+	private float lineWeight;
 
 	/** Skapar en sträcka. Sammanfallande ändpunkter är tillåtna. */
 	public Line(Point2 start, Point2 end) {
+		this(start, end, 1f);
+	}
+
+	public Line(Point2 start, Point2 end, float lineWeight) {
+		if (lineWeight <= 0) throw new IllegalArgumentException("line weight");
 		this.start = Objects.requireNonNull(start, "start");
 		this.end = Objects.requireNonNull(end, "end");
+		this.lineWeight = lineWeight;
 	}
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.line(start, end);
+		context.line(start, end, lineWeight);
 	}
 
 	@Override

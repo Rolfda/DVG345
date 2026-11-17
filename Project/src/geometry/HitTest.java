@@ -24,12 +24,12 @@ public final class HitTest implements DrawingContext {
 	}
 
 	@Override
-	public void circle(Point2 center, double radius) {
+	public void circle(Point2 center, double radius, float lineWidth) {
 		hit |= point.distance(center) <= radius + tolerance;
 	}
 
 	@Override
-	public void line(Point2 start, Point2 end) {
+	public void line(Point2 start, Point2 end, float lineWidth) {
 		double dx = end.x() - start.x();
 		double dy = end.y() - start.y();
 		double length2 = dx * dx + dy * dy;
@@ -40,11 +40,11 @@ public final class HitTest implements DrawingContext {
 	}
 
 	@Override
-	public void polygon(java.util.List<Point2> vertices) {
+	public void polygon(java.util.List<Point2> vertices, float lineWidth) {
 		var points = java.util.List.copyOf(vertices);
 		if (points.size() < 3)
 			throw new IllegalArgumentException("En polygon behöver minst tre hörn.");
 		for (int i = 0; i < points.size(); i++)
-			line(points.get(i), points.get((i + 1) % points.size()));
+			line(points.get(i), points.get((i + 1) % points.size()), 1f);
 	}
 }

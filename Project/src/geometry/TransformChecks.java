@@ -27,16 +27,16 @@ public final class TransformChecks {
 
 	private static void check(Drawable figure, java.util.function.UnaryOperator<Point2> transform) {
 		figure.draw(new DrawingContext() {
-			public void line(Point2 start, Point2 end) {
+			public void line(Point2 start, Point2 end, float lineWidth) {
 				transform.apply(start);
 				transform.apply(end);
 			}
 
-			public void circle(Point2 center, double radius) {
+			public void circle(Point2 center, double radius, float lineWidth) {
 				transform.apply(center);
 			}
 
-			public void polygon(java.util.List<Point2> vertices) {
+			public void polygon(java.util.List<Point2> vertices, float lineWidth) {
 				var points = java.util.List.copyOf(vertices);
 				if (points.size() < 3)
 					throw new IllegalArgumentException("Minst tre hörn krävs.");

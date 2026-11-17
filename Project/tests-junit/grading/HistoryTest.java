@@ -116,9 +116,9 @@ public class HistoryTest
         () -> tool.released(new Point2(Double.MAX_VALUE, 0)));
     tool.drawPreview(new rendering.DrawingContext()
       {
-      public void line(Point2 a, Point2 b) { fail("Avslutad gest ska inte ha preview."); }
-      public void circle(Point2 center, double radius) { fail("Avslutad gest ska inte ha preview."); }
-      public void polygon(List<Point2> vertices) { fail("Avslutad gest ska inte ha preview."); }
+      public void line(Point2 a, Point2 b, float lineWidth) { fail("Avslutad gest ska inte ha preview."); }
+      public void circle(Point2 center, double radius, float lineWidth) { fail("Avslutad gest ska inte ha preview."); }
+      public void polygon(List<Point2> vertices, float lineWidth) { fail("Avslutad gest ska inte ha preview."); }
       });
     // Ett andra musupp får inte återanvända den avslutade gestens mål.
     tool.released(new Point2(1, 0));

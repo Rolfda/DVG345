@@ -8,22 +8,29 @@ import java.util.Objects;
 public final class Circle implements Figure {
 	private double radius;
 	private Point2 center;
+	private float lineWeight;
 
 	/** Skapar cirkeln. Null och ogiltig radie ska avvisas. */
 	public Circle(Point2 center, double radius) {
-		Objects.requireNonNull(center);
+		this(center, radius, 1f);
+	}
 
-		if (!Double.isFinite(radius) || radius <= 0) {
+	public Circle(Point2 center, double radius, float lineWeight) {
+		Objects.requireNonNull(center);
+		
+		if (lineWeight <= 0) throw new IllegalArgumentException("line weight");
+		if (!Double.isFinite(radius) || radius <= 0 ) {
 			throw new IllegalArgumentException("Radie måste vara positiv och ändlig.");
 		}
 
 		this.radius = radius;
 		this.center = center;
+		this.lineWeight = lineWeight;
 	}
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.circle(center, radius);
+		context.circle(center, radius, lineWeight);
 	}
 
 	@Override

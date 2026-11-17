@@ -35,23 +35,23 @@ final class Support implements DrawingContext
         }
     }
 
-  public void line(Point2 start, Point2 end)
+  public void line(Point2 start, Point2 end, float lineWidth)
     {
     operations.add(new Stroke(start, end));
     }
 
-  public void circle(Point2 center, double radius)
+  public void circle(Point2 center, double radius, float lineWidth)
     {
     operations.add(new Ring(center, radius));
     }
 
   @Override
-  public void polygon(java.util.List<Point2> vertices)
+  public void polygon(java.util.List<Point2> vertices, float lineWidth)
     {
     var points = java.util.List.copyOf(vertices);
     if (points.size() < 3) throw new IllegalArgumentException("Minst tre hörn krävs.");
     for (int i = 0; i < points.size(); i++)
-      line(points.get(i), points.get((i + 1) % points.size()));
+      line(points.get(i), points.get((i + 1) % points.size()), 1f);
     }
 
   static List<Object> drawing(Figure figure)

@@ -66,18 +66,18 @@ public final class RotateTool implements Tool {
 
 		gesture.target().draw(new DrawingContext() {
 			@Override
-			public void line(Point2 a, Point2 b) {
-				context.line(a.rotated(radians, pivot), b.rotated(radians, pivot));
+			public void line(Point2 a, Point2 b, float lineWidth) {
+				context.line(a.rotated(radians, pivot), b.rotated(radians, pivot), lineWidth);
 			}
 
 			@Override
-			public void circle(Point2 center, double radius) {
-				context.circle(center.rotated(radians, pivot), radius);
+			public void circle(Point2 center, double radius, float lineWidth) {
+				context.circle(center.rotated(radians, pivot), radius, lineWidth);
 			}
 
 			@Override
-			public void polygon(List<Point2> vertices) {
-				context.polygon(vertices.stream().map(p -> p.rotated(radians, pivot)).toList());
+			public void polygon(List<Point2> vertices, float lineWidth) {
+				context.polygon(vertices.stream().map(p -> p.rotated(radians, pivot)).toList(), lineWidth);
 			}
 		});
 		gesture.drawGuide(context);
