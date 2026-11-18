@@ -16,14 +16,14 @@ public final class Rectangle implements Figure {
 
 	/** Skapar rektangeln. Även de beräknade hörnen måste vara ändliga. */
 	public Rectangle(Point2 topLeft, double width, double height) {
-		this(topLeft, width, height,1f);
+		this(topLeft, width, height, 1f);
 	}
 
 	public Rectangle(Point2 topLeft, double width, double height, float lineWeight) {
 		Objects.requireNonNull(topLeft);
 
-		if (width <= 0 || height <= 0 || !Double.isFinite(topLeft.x() + width) ||
-			!Double.isFinite(topLeft.y() + height) || lineWeight <= 0) {
+		if (width <= 0 || height <= 0 || !Double.isFinite(topLeft.x() + width) || !Double.isFinite(topLeft.y() + height)
+				|| lineWeight <= 0) {
 			throw new IllegalArgumentException();
 		}
 
@@ -35,6 +35,23 @@ public final class Rectangle implements Figure {
 		this.lineWeight = lineWeight;
 	}
 
+	public Rectangle(Point2[] vertices) {
+		Objects.requireNonNull(vertices);
+
+		for (Point2 point2 : vertices) {
+			Objects.requireNonNull(point2);
+		}
+		if (!(vertices.length == 4) || vertices[0].x() == vertices[1].x() || vertices[0].y() == vertices[3].y()) {
+			throw new IllegalArgumentException();
+		}
+
+		this.vertices = new Point2[4];
+		lineWeight = 1f;
+		for (int i = 0; i < vertices.length; i++) {
+			this.vertices[i] = vertices[i];
+		}
+
+	}
 
 	@Override
 	public void draw(DrawingContext context) {
@@ -58,13 +75,13 @@ public final class Rectangle implements Figure {
 		}
 	}
 
-	@Override 
-	public void rotate(double radians){
+	@Override
+	public void rotate(double radians) {
 		rotate(radians, getCenter());
 	}
 
-	@Override 
-	public void rotate(double radians, Point2 pivot){
+	@Override
+	public void rotate(double radians, Point2 pivot) {
 		Point2[] next = new Point2[4];
 
 		for (int i = 0; i < next.length; i++) {

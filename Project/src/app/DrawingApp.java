@@ -4,8 +4,11 @@ import model.DrawingDocument;
 import model.Selection;
 import tools.CircleTool;
 import tools.MoveTool;
+import tools.RectangleTool;
 import tools.LineTool;
 import tools.RotateTool;
+import tools.SquareTool;
+
 import java.awt.BorderLayout;
 import javax.swing.*;
 import commands.History;
@@ -28,6 +31,8 @@ public final class DrawingApp {
 			JButton move = new JButton("Flytta / markera");
 			JButton circle = new JButton("Cirkel");
 			JButton line = new JButton("Line");
+			JButton rectangle = new JButton("Rectangle");
+			JButton square = new JButton("Square");
 			move.addActionListener(event -> {
 				panel.setTool(new MoveTool(document, selection, history));
 				status.setText("Verktyg: Flytta");
@@ -40,9 +45,19 @@ public final class DrawingApp {
 				panel.setTool(new LineTool(document, history));
 				status.setText("Verktyg: Line");
 			});
+			rectangle.addActionListener(event ->{
+				panel.setTool(new RectangleTool(document, history));
+				status.setText("Verktyg: Rectangle");
+			});
+			square.addActionListener(event ->{
+				panel.setTool(new SquareTool(document, history));
+				status.setText("Verktyg: Square");
+			});
 			toolbar.add(move);
 			toolbar.add(circle);
 			toolbar.add(line);
+			toolbar.add(rectangle);
+			toolbar.add(square);
 			JButton group = new JButton("Gruppera");
 			JButton split = new JButton("Dela upp");
 			group.addActionListener(event -> {

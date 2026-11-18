@@ -16,6 +16,12 @@ public final class Square implements Figure {
 		rectangle = new Rectangle(topLeft, side, side, lineWeight);
 	}
 
+	public Square(Point2[] vertices) {
+		if(vertices[0].distance(vertices[1])!=vertices[0].distance(vertices[3])) {
+			throw new IllegalArgumentException();
+		}
+		rectangle= new Rectangle(vertices);
+	}
 	@Override
 	public void draw(DrawingContext context) {
 		rectangle.draw(context);
