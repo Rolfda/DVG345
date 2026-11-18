@@ -1,6 +1,7 @@
 package rendering;
-import java.awt.Color;
+
 import geometry.Point2;
+import style.FigureStyle;
 
 /**
  * Ritport i modellkoordinater. Ingen metod ändrar figurernas tillstånd.
@@ -8,10 +9,10 @@ import geometry.Point2;
  */
 public interface DrawingContext {
     /** Ritar sträckan från start till end. */
-    void line(Point2 start, Point2 end, float lineWeight, Color colour);
+    void line(Point2 start, Point2 end, FigureStyle style);
 
     /** Ritar en cirkelkontur med givet centrum och positiv, ändlig radie. */
-    void circle(Point2 center, double radius, float lineWeight, Color colour);
+    void circle(Point2 center, double radius, FigureStyle style);
 
     /**
      * Ritar en sluten polygonkontur utan fyllning. Minst tre icke-null-hörn i
@@ -19,5 +20,5 @@ public interface DrawingContext {
      * Sista hörnet kopplas till första; upprepa inte första hörnet sist.
      * Anropet ändrar aldrig listan eller punkterna. Riktning är valfri.
      */
-    void polygon(java.util.List<Point2> vertices, float lineWeight, Color colour);
+    void polygon(java.util.List<Point2> vertices, FigureStyle style);
 }

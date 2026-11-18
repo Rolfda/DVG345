@@ -2,6 +2,7 @@ package figures;
 
 import geometry.Point2;
 import rendering.DrawingContext;
+import style.FigureStyle;
 
 /** STUDENTUPPGIFT: axelparallell kvadrat med positiv, ändlig sidlängd. */
 public final class Square implements Figure {
@@ -9,19 +10,20 @@ public final class Square implements Figure {
 
 	/** Skapar kvadraten. Null avvisas; även beräknade hörn ska vara ändliga. */
 	public Square(Point2 topLeft, double side) {
-		rectangle = new Rectangle(topLeft, side, side, 1f);
+		rectangle = new Rectangle(topLeft, side, side);
 	}
 
-	public Square(Point2 topLeft, double side, float lineWeight) {
-		rectangle = new Rectangle(topLeft, side, side, lineWeight);
+	public Square(Point2 topLeft, double side, FigureStyle style) {
+		rectangle = new Rectangle(topLeft, side, side, style);
 	}
 
-	public Square(Point2[] vertices) {
-		if(vertices[0].distance(vertices[1])!=vertices[0].distance(vertices[3])) {
+	public Square(Point2[] vertices, FigureStyle style) {
+		if (vertices[0].distance(vertices[1]) != vertices[0].distance(vertices[3])) {
 			throw new IllegalArgumentException();
 		}
-		rectangle= new Rectangle(vertices);
+		rectangle = new Rectangle(vertices, style);
 	}
+
 	@Override
 	public void draw(DrawingContext context) {
 		rectangle.draw(context);
@@ -37,14 +39,13 @@ public final class Square implements Figure {
 		rectangle.move(dx, dy);
 	}
 
-
-	@Override 
-	public void rotate(double radians){
+	@Override
+	public void rotate(double radians) {
 		rectangle.rotate(radians);
 	}
-	
-	@Override 
-	public void rotate(double radians, Point2 pivot){
+
+	@Override
+	public void rotate(double radians, Point2 pivot) {
 		rectangle.rotate(radians, pivot);
 	}
 }

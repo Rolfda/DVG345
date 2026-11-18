@@ -8,6 +8,7 @@ import model.DrawingDocument;
 import model.Selection;
 import java.awt.Color;
 import rendering.DrawingContext;
+import style.FigureStyle;
 
 /** Exempel på State. V2–V3 flyttar direkt; Escape avslutar gesten.
  * V4 ersätter detta med avbrytbar förhandsvisning och ett kommando.
@@ -76,18 +77,18 @@ public final class MoveTool implements Tool {
 			double dy = last.y() - start.y();
 			target.draw(new DrawingContext() {
 				@Override
-				public void line(Point2 a, Point2 b, float lineWeight, Color colour) {
-					context.line(a.translated(dx, dy), b.translated(dx, dy), lineWeight, colour);
+				public void line(Point2 a, Point2 b, FigureStyle style) {
+					context.line(a.translated(dx, dy), b.translated(dx, dy), style);
 				}
 
 				@Override
-				public void polygon(java.util.List<Point2> vertices, float lineWidth, Color colour) {
-					context.polygon(vertices.stream().map(p -> p.translated(dx, dy)).toList(), lineWidth, colour);
+				public void polygon(java.util.List<Point2> vertices, FigureStyle style) {
+					context.polygon(vertices.stream().map(p -> p.translated(dx, dy)).toList(), style);
 				}
 
 				@Override
-				public void circle(Point2 center, double radius, float lineWidth, Color colour) {
-					context.circle(center.translated(dx, dy), radius, lineWidth, colour);
+				public void circle(Point2 center, double radius, FigureStyle style) {
+					context.circle(center.translated(dx, dy), radius, style);
 				}
 			});
 		}

@@ -3,6 +3,7 @@ import figures.Figure;
 import figures.CompositeFigure;
 import geometry.Point2;
 import rendering.DrawingContext;
+import style.FigureStyle;
 import model.Selection;
 import model.DrawingDocument;
 import model.Groups;
@@ -18,7 +19,7 @@ public class SelectionTest
   private record EqualFigure(int value) implements Figure
     {
     public Point2 getCenter() { return new Point2(value,0); }
-    public void draw(DrawingContext context) { context.circle(getCenter(),1, 1f, Color.BLACK); }
+    public void draw(DrawingContext context) { context.circle(getCenter(),1, new FigureStyle(Color.BLACK, 1f, false)); }
     public void move(double dx,double dy) { throw new UnsupportedOperationException(); }
     public void rotate(double radians) { throw new UnsupportedOperationException(); }
     public void rotate(double radians,Point2 pivot) { throw new UnsupportedOperationException(); }

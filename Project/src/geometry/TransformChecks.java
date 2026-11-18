@@ -3,6 +3,7 @@ package geometry;
 import java.awt.Color;
 import figures.Drawable;
 import rendering.DrawingContext;
+import style.FigureStyle;
 
 /**
  * Tillhandahållen förkontroll av hela figurens ritgeometri innan något barn
@@ -28,16 +29,16 @@ public final class TransformChecks {
 
 	private static void check(Drawable figure, java.util.function.UnaryOperator<Point2> transform) {
 		figure.draw(new DrawingContext() {
-			public void line(Point2 start, Point2 end, float lineWidth, Color colour) {
+			public void line(Point2 start, Point2 end, FigureStyle style) {
 				transform.apply(start);
 				transform.apply(end);
 			}
 
-			public void circle(Point2 center, double radius, float lineWidth, Color colour) {
+			public void circle(Point2 center, double radius, FigureStyle style) {
 				transform.apply(center);
 			}
 
-			public void polygon(java.util.List<Point2> vertices, float lineWidth, Color colour) {
+			public void polygon(java.util.List<Point2> vertices, FigureStyle style) {
 				var points = java.util.List.copyOf(vertices);
 				if (points.size() < 3)
 					throw new IllegalArgumentException("Minst tre hörn krävs.");

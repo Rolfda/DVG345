@@ -7,6 +7,7 @@ import figures.*;
 import geometry.Point2;
 import java.util.List;
 import java.awt.Color;
+import style.FigureStyle;
 
 @Timeout(5)
 public class HistoryTest
@@ -117,9 +118,9 @@ public class HistoryTest
         () -> tool.released(new Point2(Double.MAX_VALUE, 0)));
     tool.drawPreview(new rendering.DrawingContext()
       {
-      public void line(Point2 a, Point2 b, float lineWidth, Color colour) { fail("Avslutad gest ska inte ha preview."); }
-      public void circle(Point2 center, double radius, float lineWidth, Color colour) { fail("Avslutad gest ska inte ha preview."); }
-      public void polygon(List<Point2> vertices, float lineWidth, Color colour) { fail("Avslutad gest ska inte ha preview."); }
+      public void line(Point2 a, Point2 b, FigureStyle style) { fail("Avslutad gest ska inte ha preview."); }
+      public void circle(Point2 center, double radius, FigureStyle style) { fail("Avslutad gest ska inte ha preview."); }
+      public void polygon(List<Point2> vertices, FigureStyle style) { fail("Avslutad gest ska inte ha preview."); }
       });
     // Ett andra musupp får inte återanvända den avslutade gestens mål.
     tool.released(new Point2(1, 0));

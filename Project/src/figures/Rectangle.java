@@ -5,6 +5,7 @@ import java.util.Objects;
 import java.awt.*;
 import geometry.Point2;
 import rendering.DrawingContext;
+import style.FigureStyle;
 
 /**
  * STUDENTUPPGIFT: axelparallell rektangel, beskriven av övre vänstra hörnet,
@@ -12,19 +13,18 @@ import rendering.DrawingContext;
  */
 public final class Rectangle implements Figure {
 	private Point2[] vertices;
-	private float lineWeight;
-	private Color colour;
+	private FigureStyle style;
 
 	/** Skapar rektangeln. Även de beräknade hörnen måste vara ändliga. */
 	public Rectangle(Point2 topLeft, double width, double height) {
-		this(topLeft, width, height, 1f);
+		this(topLeft, width, height, new FigureStyle(Color.BLACK, 1f, false));
 	}
 
-	public Rectangle(Point2 topLeft, double width, double height, float lineWeight) {
+	public Rectangle(Point2 topLeft, double width, double height, FigureStyle style) {
 		Objects.requireNonNull(topLeft);
 
-		if (width <= 0 || height <= 0 || !Double.isFinite(topLeft.x() + width) || !Double.isFinite(topLeft.y() + height)
-				|| lineWeight <= 0) {
+		if (width <= 0 || height <= 0 || !Double.isFinite(topLeft.x() + width)
+				|| !Double.isFinite(topLeft.y() + height)) {
 			throw new IllegalArgumentException();
 		}
 
@@ -33,31 +33,29 @@ public final class Rectangle implements Figure {
 		vertices[1] = new Point2(topLeft.x() + width, topLeft.y());
 		vertices[3] = new Point2(topLeft.x(), topLeft.y() + height);
 		vertices[2] = new Point2(vertices[3].x() + width, vertices[1].y() + height);
-		this.lineWeight = lineWeight;
-		colour = Color.BLACK;
+		this.style = style;
 	}
 
-	public Rectangle(Point2[] vertices) {
+	public Rectangle(Point2[] vertices, FigureStyle style) {
 		Objects.requireNonNull(vertices);
-
+		
 		for (Point2 point2 : vertices) {
 			Objects.requireNonNull(point2);
 		}
 		if (!(vertices.length == 4) || vertices[0].x() == vertices[1].x() || vertices[0].y() == vertices[3].y()) {
-			throw new IllegalArgumentException();
+			throw new IllegalArgumentException("invalid rectangle");
 		}
 
 		this.vertices = new Point2[4];
-		lineWeight = 1f;
 		for (int i = 0; i < vertices.length; i++) {
 			this.vertices[i] = vertices[i];
 		}
-
+		this.style = style;
 	}
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.polygon(Arrays.asList(vertices), lineWeight, colour);
+		context.polygon(Arrays.asList(vertices), style);
 	}
 
 	@Override

@@ -9,6 +9,7 @@ import figures.Line;
 import geometry.Point2;
 import model.DrawingDocument;
 import rendering.DrawingContext;
+import style.FigureStyle;
 
 public class LineTool implements Tool{
 	
@@ -59,11 +60,10 @@ public class LineTool implements Tool{
 
 	@Override
 	public void drawPreview(DrawingContext context) {
-		// TODO Auto-generated method stub
 		if (start != null && end != null) {
 			double length = start.distance(end);
 			if (length > 0)
-				context.line(start, end, 1f, Color.BLACK);
+				context.line(start, end, new FigureStyle(Color.BLACK, 1f, false));
 		}
 	}
 

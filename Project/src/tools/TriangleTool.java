@@ -10,6 +10,7 @@ import figures.Triangle;
 import geometry.Point2;
 import model.DrawingDocument;
 import rendering.DrawingContext;
+import style.FigureStyle;
 
 public class TriangleTool implements Tool {
 	private final DrawingDocument document;
@@ -32,8 +33,8 @@ public class TriangleTool implements Tool {
 	@Override
 	public void dragged(Point2 point) {
 		Objects.requireNonNull(point);
-		double base=vertices[0].x()-point.x();
-		double height=vertices[0].y()-point.y();
+		double base = vertices[0].x() - point.x();
+		double height = vertices[0].y() - point.y();
 		vertices[1] = new Point2(vertices[0].x() - base, vertices[0].y());
 		vertices[2] = new Point2(vertices[0].x(), vertices[0].y() - height);
 	}
@@ -44,8 +45,12 @@ public class TriangleTool implements Tool {
 		if (vertices[0] != null) {
 			double side = vertices[0].distance(point);
 			if (side > 0) {
-
-				history.execute(new AddCommand(document, new Triangle(vertices[0], vertices[1], vertices[2])));
+				// TODO: read current selected style.
+				try {
+					history.execute(new AddCommand(document, new Triangle(vertices[0], vertices[1], vertices[2])));
+				} catch (IllegalArgumentException e) {
+					cancel();
+				}
 			}
 		}
 		cancel();
@@ -63,7 +68,7 @@ public class TriangleTool implements Tool {
 		if (vertices[0] != null && vertices[1] != null && vertices[2] != null) {
 			double length = vertices[0].distance(vertices[1]);
 			if (length > 0)
-				context.polygon(Arrays.asList(vertices), 1f, Color.BLACK);
+				context.polygon(Arrays.asList(vertices), new FigureStyle(Color.BLACK, 1f, false));
 		}
 	}
 }

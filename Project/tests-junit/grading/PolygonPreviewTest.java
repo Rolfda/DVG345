@@ -5,6 +5,7 @@ import rendering.DrawingContext;
 import java.util.List;
 import java.util.ArrayList;
 import java.awt.Color;
+import style.FigureStyle;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
@@ -22,9 +23,9 @@ public class PolygonPreviewTest
     var polygons = new ArrayList<List<Point2>>();
     tool.drawPreview(new DrawingContext()
       {
-      public void line(Point2 a,Point2 b,float lineWidth, Color colour) { fail("Preview ska bevara polygonoperationen."); }
-      public void circle(Point2 c,double radius, float lineWidth, Color colour) { fail("Fel ritoperation."); }
-      public void polygon(List<Point2> vertices, float lineWidth, Color colour) { polygons.add(List.copyOf(vertices)); }
+      public void line(Point2 a,Point2 b,FigureStyle style) { fail("Preview ska bevara polygonoperationen."); }
+      public void circle(Point2 c,double radius, FigureStyle style) { fail("Fel ritoperation."); }
+      public void polygon(List<Point2> vertices, FigureStyle style) { polygons.add(List.copyOf(vertices)); }
       });
     assertEquals(1,polygons.size());
     assertEquals(java.util.Set.of(new Point2(25,27),new Point2(65,27),new Point2(65,57),new Point2(25,57)),

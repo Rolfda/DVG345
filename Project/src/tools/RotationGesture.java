@@ -9,6 +9,7 @@ import geometry.Point2;
 import model.DrawingDocument;
 import model.Selection;
 import rendering.DrawingContext;
+import style.FigureStyle;
 
 /**
  * Gemensam gesttolkning i labb 3 och 4. Ändrar markering, men aldrig
@@ -124,8 +125,8 @@ public final class RotationGesture {
 	public void drawGuide(DrawingContext context) {
 		if (!active())
 			return;
-		context.line(pivot.translated(-5, 0), pivot.translated(5, 0), 1f, Color.BLACK);
-		context.line(pivot.translated(0, -5), pivot.translated(0, 5),1f, Color.BLACK);
-		context.line(pivot, pointer,1f, Color.BLACK);
+		context.line(pivot.translated(-5, 0), pivot.translated(5, 0), new FigureStyle(Color.BLACK, 1f, false));
+		context.line(pivot.translated(0, -5), pivot.translated(0, 5), new FigureStyle(Color.BLACK, 1f, false));
+		context.line(pivot, pointer, new FigureStyle(Color.BLACK, 1f, false));
 	}
 }

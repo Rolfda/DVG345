@@ -2,6 +2,7 @@ package grading;
 import figures.Figure;
 import geometry.Point2;
 import rendering.DrawingContext;
+import style.FigureStyle;
 import java.util.ArrayList;
 import java.util.List;
 import java.lang.reflect.Modifier;
@@ -37,24 +38,24 @@ final class Support implements DrawingContext
     }
 
   @Override
-  public void line(Point2 start, Point2 end, float lineWidth, Color colour)
+  public void line(Point2 start, Point2 end, FigureStyle style)
     {
     operations.add(new Stroke(start, end));
     }
 
   @Override
-  public void circle(Point2 center, double radius, float lineWidth, Color colour)
+  public void circle(Point2 center, double radius, FigureStyle style)
     {
     operations.add(new Ring(center, radius));
     }
 
   @Override
-  public void polygon(java.util.List<Point2> vertices, float lineWidth, Color colour)
+  public void polygon(java.util.List<Point2> vertices, FigureStyle style)
     {
     var points = java.util.List.copyOf(vertices);
     if (points.size() < 3) throw new IllegalArgumentException("Minst tre hörn krävs.");
     for (int i = 0; i < points.size(); i++)
-      line(points.get(i), points.get((i + 1) % points.size()), 1f, colour);
+      line(points.get(i), points.get((i + 1) % points.size()), style);
     }
 
   static List<Object> drawing(Figure figure)

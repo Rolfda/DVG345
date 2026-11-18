@@ -8,6 +8,7 @@ import commands.AddCommand;
 import geometry.Point2;
 import model.DrawingDocument;
 import rendering.DrawingContext;
+import style.FigureStyle;
 
 /** Centrum vid nedtryckning, radie från avståndet till aktuell musposition. */
 public final class CircleTool implements Tool {
@@ -38,7 +39,12 @@ public final class CircleTool implements Tool {
 		if (center != null) {
 			double radius = center.distance(point);
 			if (radius > 0) {
-				history.execute(new AddCommand(document, new Circle(center, radius)));
+				// TODO: Read current selected style
+				try {
+					history.execute(new AddCommand(document, new Circle(center, radius)));
+				} catch (IllegalArgumentException e) {
+					cancel();
+				}
 			}
 		}
 		cancel();
@@ -55,7 +61,7 @@ public final class CircleTool implements Tool {
 		if (center != null && end != null) {
 			double radius = center.distance(end);
 			if (radius > 0)
-				context.circle(center, radius, 1f, Color.BLACK);
+				context.circle(center, radius, new FigureStyle(Color.BLACK, 1f, false));
 		}
 	}
 }

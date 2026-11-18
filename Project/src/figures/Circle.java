@@ -3,37 +3,35 @@ package figures;
 import java.awt.*;
 import geometry.Point2;
 import rendering.DrawingContext;
+import style.FigureStyle;
+
 import java.util.Objects;
 
 /** STUDENTUPPGIFT: en cirkel med centrum och positiv, ändlig radie. */
 public final class Circle implements Figure {
 	private double radius;
 	private Point2 center;
-	private float lineWeight;
-	private Color colour;
+	private FigureStyle style;
 
 	/** Skapar cirkeln. Null och ogiltig radie ska avvisas. */
 	public Circle(Point2 center, double radius) {
-		this(center, radius, 1f);
+		this(center, radius, new FigureStyle(Color.BLACK, 1f, false));
 	}
 
-	public Circle(Point2 center, double radius, float lineWeight) {
+	public Circle(Point2 center, double radius, FigureStyle style) {
 		Objects.requireNonNull(center);
-		
-		if (lineWeight <= 0) throw new IllegalArgumentException("line weight");
 		if (!Double.isFinite(radius) || radius <= 0 ) {
 			throw new IllegalArgumentException("Radie måste vara positiv och ändlig.");
 		}
 
 		this.radius = radius;
 		this.center = center;
-		this.lineWeight = lineWeight;
-		colour = Color.BLACK;
+		this.style = style;
 	}
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.circle(center, radius, lineWeight, colour);
+		context.circle(center, radius, style);
 	}
 
 	@Override

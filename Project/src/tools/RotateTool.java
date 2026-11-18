@@ -9,6 +9,7 @@ import java.awt.Color;
 import model.DrawingDocument;
 import model.Selection;
 import rendering.DrawingContext;
+import style.FigureStyle;
 
 /**
  * Labb 3: direkt rotation under dragning. Escape avslutar utan återställning.
@@ -67,18 +68,18 @@ public final class RotateTool implements Tool {
 
 		gesture.target().draw(new DrawingContext() {
 			@Override
-			public void line(Point2 a, Point2 b, float lineWidth, Color colour) {
-				context.line(a.rotated(radians, pivot), b.rotated(radians, pivot), lineWidth, colour);
+			public void line(Point2 a, Point2 b, FigureStyle style) {
+				context.line(a.rotated(radians, pivot), b.rotated(radians, pivot), new FigureStyle(Color.GRAY, style.lineWeight(), style.filled()));
 			}
 
 			@Override
-			public void circle(Point2 center, double radius, float lineWidth, Color colour) {
-				context.circle(center.rotated(radians, pivot), radius, lineWidth, colour);
+			public void circle(Point2 center, double radius, FigureStyle style) {
+				context.circle(center.rotated(radians, pivot), radius, new FigureStyle(Color.GRAY, style.lineWeight(), style.filled()));
 			}
 
 			@Override
-			public void polygon(List<Point2> vertices, float lineWidth, Color colour) {
-				context.polygon(vertices.stream().map(p -> p.rotated(radians, pivot)).toList(), lineWidth, colour);
+			public void polygon(List<Point2> vertices, FigureStyle style) {
+				context.polygon(vertices.stream().map(p -> p.rotated(radians, pivot)).toList(), new FigureStyle(Color.GRAY, style.lineWeight(), style.filled()));
 			}
 		});
 		gesture.drawGuide(context);

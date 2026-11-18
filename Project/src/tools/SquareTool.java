@@ -10,6 +10,7 @@ import figures.Square;
 import geometry.Point2;
 import model.DrawingDocument;
 import rendering.DrawingContext;
+import style.FigureStyle;
 
 public class SquareTool implements Tool{
 	private final DrawingDocument document;
@@ -47,8 +48,12 @@ public class SquareTool implements Tool{
 		if (topLeft != null) {
 			double side = topLeft.distance(point);
 			if (side > 0) {
-				
-				history.execute(new AddCommand(document, new Square(topLeft, side)));
+				// TODO: read current selected style.
+				try {
+					history.execute(new AddCommand(document, new Square(topLeft, side)));
+				} catch (IllegalArgumentException e) {
+					cancel();
+				}
 			}
 		}
 		cancel();
@@ -65,7 +70,7 @@ public class SquareTool implements Tool{
 		if (topLeft != null && end != null) {
 			double side = topLeft.distance(end);
 			if (side > 0)
-				context.polygon(Arrays.asList(vertices), 1f, Color.BLACK);
+				context.polygon(Arrays.asList(vertices), new FigureStyle(Color.BLACK, 1f, false));
 		}
 	}
 
