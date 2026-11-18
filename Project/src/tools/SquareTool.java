@@ -1,5 +1,6 @@
 package tools;
 
+import java.awt.Color;
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -64,7 +65,7 @@ public class SquareTool implements Tool{
 		if (topLeft != null && end != null) {
 			double side = topLeft.distance(end);
 			if (side > 0)
-				context.polygon(Arrays.asList(vertices), 1f);
+				context.polygon(Arrays.asList(vertices), 1f, Color.BLACK);
 		}
 	}
 

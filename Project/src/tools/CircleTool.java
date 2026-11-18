@@ -1,5 +1,6 @@
 package tools;
 
+import java.awt.Color;
 import java.util.Objects;
 import figures.Circle;
 import commands.History;
@@ -54,7 +55,7 @@ public final class CircleTool implements Tool {
 		if (center != null && end != null) {
 			double radius = center.distance(end);
 			if (radius > 0)
-				context.circle(center, radius, 1f);
+				context.circle(center, radius, 1f, Color.BLACK);
 		}
 	}
 }

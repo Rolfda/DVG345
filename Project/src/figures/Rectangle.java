@@ -2,7 +2,7 @@ package figures;
 
 import java.util.Arrays;
 import java.util.Objects;
-
+import java.awt.*;
 import geometry.Point2;
 import rendering.DrawingContext;
 
@@ -13,6 +13,7 @@ import rendering.DrawingContext;
 public final class Rectangle implements Figure {
 	private Point2[] vertices;
 	private float lineWeight;
+	private Color colour;
 
 	/** Skapar rektangeln. Även de beräknade hörnen måste vara ändliga. */
 	public Rectangle(Point2 topLeft, double width, double height) {
@@ -33,6 +34,7 @@ public final class Rectangle implements Figure {
 		vertices[3] = new Point2(topLeft.x(), topLeft.y() + height);
 		vertices[2] = new Point2(vertices[3].x() + width, vertices[1].y() + height);
 		this.lineWeight = lineWeight;
+		colour = Color.BLACK;
 	}
 
 	public Rectangle(Point2[] vertices) {
@@ -55,7 +57,7 @@ public final class Rectangle implements Figure {
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.polygon(Arrays.asList(vertices), lineWeight);
+		context.polygon(Arrays.asList(vertices), lineWeight, colour);
 	}
 
 	@Override

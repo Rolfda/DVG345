@@ -2,13 +2,14 @@ package figures;
 
 import java.util.Arrays;
 import java.util.Objects;
-
+import java.awt.*;
 import geometry.Point2;
 import rendering.DrawingContext;
 
 public class Triangle implements Figure {
 	private Point2[] vertices;
 	private float lineWeight;
+	private Color colour;
 
 	public Triangle(Point2 A, Point2 B, Point2 C) {
 		this(A, B, C, 1f);
@@ -29,6 +30,7 @@ public class Triangle implements Figure {
 		vertices[1] = B;
 		vertices[2] = C;
 		this.lineWeight = lineWeight;
+		colour = Color.BLACK;
 	}
 
 	private double det(Point2 A, Point2 B, Point2 C) {
@@ -37,7 +39,7 @@ public class Triangle implements Figure {
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.polygon(Arrays.asList(vertices), lineWeight);
+		context.polygon(Arrays.asList(vertices), lineWeight, colour);
 	}
 
 	@Override

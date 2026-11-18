@@ -7,6 +7,7 @@ import model.Selection;
 import model.DrawingDocument;
 import model.Groups;
 import java.util.List;
+import java.awt.Color;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,7 +18,7 @@ public class SelectionTest
   private record EqualFigure(int value) implements Figure
     {
     public Point2 getCenter() { return new Point2(value,0); }
-    public void draw(DrawingContext context) { context.circle(getCenter(),1, 1f); }
+    public void draw(DrawingContext context) { context.circle(getCenter(),1, 1f, Color.BLACK); }
     public void move(double dx,double dy) { throw new UnsupportedOperationException(); }
     public void rotate(double radians) { throw new UnsupportedOperationException(); }
     public void rotate(double radians,Point2 pivot) { throw new UnsupportedOperationException(); }

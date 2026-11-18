@@ -5,6 +5,7 @@ import rendering.DrawingContext;
 import java.util.ArrayList;
 import java.util.List;
 import java.lang.reflect.Modifier;
+import java.awt.Color;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Testdubbel för geometri och kontroll av det uttryckliga inkapslingskravet.
@@ -35,23 +36,25 @@ final class Support implements DrawingContext
         }
     }
 
-  public void line(Point2 start, Point2 end, float lineWidth)
+  @Override
+  public void line(Point2 start, Point2 end, float lineWidth, Color colour)
     {
     operations.add(new Stroke(start, end));
     }
 
-  public void circle(Point2 center, double radius, float lineWidth)
+  @Override
+  public void circle(Point2 center, double radius, float lineWidth, Color colour)
     {
     operations.add(new Ring(center, radius));
     }
 
   @Override
-  public void polygon(java.util.List<Point2> vertices, float lineWidth)
+  public void polygon(java.util.List<Point2> vertices, float lineWidth, Color colour)
     {
     var points = java.util.List.copyOf(vertices);
     if (points.size() < 3) throw new IllegalArgumentException("Minst tre hörn krävs.");
     for (int i = 0; i < points.size(); i++)
-      line(points.get(i), points.get((i + 1) % points.size()), 1f);
+      line(points.get(i), points.get((i + 1) % points.size()), 1f, colour);
     }
 
   static List<Object> drawing(Figure figure)

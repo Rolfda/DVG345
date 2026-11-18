@@ -3,6 +3,7 @@ import figures.*;
 import geometry.*;
 import rendering.DrawingContext;
 import java.util.List;
+import java.awt.Color;
 import java.util.ArrayList;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -13,9 +14,9 @@ public class PolygonContextTest
   private static final class PolygonRecorder implements DrawingContext
     {
     private final List<List<Point2>> polygons = new ArrayList<>();
-    public void line(Point2 a, Point2 b, float lineWidth) { fail("Rektanglar och kvadrater ska använda polygon från labb 3."); }
-    public void circle(Point2 center, double radius, float lineWidth) { fail("Fel ritoperation."); }
-    public void polygon(List<Point2> vertices, float lineWidth) { polygons.add(List.copyOf(vertices)); }
+    public void line(Point2 a, Point2 b, float lineWidth, Color colour) { fail("Rektanglar och kvadrater ska använda polygon från labb 3."); }
+    public void circle(Point2 center, double radius, float lineWidth, Color colour) { fail("Fel ritoperation."); }
+    public void polygon(List<Point2> vertices, float lineWidth, Color colour) { polygons.add(List.copyOf(vertices)); }
     }
 
   @Test @DisplayName("Polygon: rektangel och kvadrat skickar fyra hörn i kantordning")
@@ -76,13 +77,13 @@ public class PolygonContextTest
       graphics.setColor(java.awt.Color.WHITE); graphics.fillRect(0,0,100,100);
       graphics.setColor(java.awt.Color.BLACK);
       var context = new app.AwtDrawingContext(graphics);
-      context.polygon(points, 1f);
+      context.polygon(points, 1f, Color.BLACK);
       assertEquals(java.awt.Color.BLACK.getRGB(),image.getRGB(20,50));
       assertEquals(java.awt.Color.BLACK.getRGB(),image.getRGB(50,20));
       assertEquals(java.awt.Color.WHITE.getRGB(),image.getRGB(50,50));
       assertEquals(new Point2(20,20),points.get(0));
-      assertThrows(IllegalArgumentException.class, () -> context.polygon(List.of(points.get(0),points.get(1)), 1f));
-      assertThrows(NullPointerException.class, () -> context.polygon(null, 1f));
+      assertThrows(IllegalArgumentException.class, () -> context.polygon(List.of(points.get(0),points.get(1)), 1f, Color.BLACK));
+      assertThrows(NullPointerException.class, () -> context.polygon(null, 1f, Color.BLACK));
       }
     finally { graphics.dispose(); }
     }

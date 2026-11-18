@@ -1,5 +1,6 @@
 package figures;
 
+import java.awt.*;
 import geometry.Point2;
 import rendering.DrawingContext;
 import java.util.Objects;
@@ -9,6 +10,7 @@ public final class Circle implements Figure {
 	private double radius;
 	private Point2 center;
 	private float lineWeight;
+	private Color colour;
 
 	/** Skapar cirkeln. Null och ogiltig radie ska avvisas. */
 	public Circle(Point2 center, double radius) {
@@ -26,11 +28,12 @@ public final class Circle implements Figure {
 		this.radius = radius;
 		this.center = center;
 		this.lineWeight = lineWeight;
+		colour = Color.BLACK;
 	}
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.circle(center, radius, lineWeight);
+		context.circle(center, radius, lineWeight, colour);
 	}
 
 	@Override

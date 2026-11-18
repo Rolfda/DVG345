@@ -6,6 +6,7 @@ import geometry.HitTest;
 import geometry.Point2;
 import model.DrawingDocument;
 import model.Selection;
+import java.awt.Color;
 import rendering.DrawingContext;
 
 /** Exempel på State. V2–V3 flyttar direkt; Escape avslutar gesten.
@@ -75,18 +76,18 @@ public final class MoveTool implements Tool {
 			double dy = last.y() - start.y();
 			target.draw(new DrawingContext() {
 				@Override
-				public void line(Point2 a, Point2 b, float lineWeight) {
-					context.line(a.translated(dx, dy), b.translated(dx, dy), lineWeight);
+				public void line(Point2 a, Point2 b, float lineWeight, Color colour) {
+					context.line(a.translated(dx, dy), b.translated(dx, dy), lineWeight, colour);
 				}
 
 				@Override
-				public void polygon(java.util.List<Point2> vertices, float lineWidth) {
-					context.polygon(vertices.stream().map(p -> p.translated(dx, dy)).toList(), lineWidth);
+				public void polygon(java.util.List<Point2> vertices, float lineWidth, Color colour) {
+					context.polygon(vertices.stream().map(p -> p.translated(dx, dy)).toList(), lineWidth, colour);
 				}
 
 				@Override
-				public void circle(Point2 center, double radius, float lineWidth) {
-					context.circle(center.translated(dx, dy), radius, lineWidth);
+				public void circle(Point2 center, double radius, float lineWidth, Color colour) {
+					context.circle(center.translated(dx, dy), radius, lineWidth, colour);
 				}
 			});
 		}

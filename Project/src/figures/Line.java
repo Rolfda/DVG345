@@ -1,5 +1,6 @@
 package figures;
 
+import java.awt.*;
 import geometry.Point2;
 import rendering.DrawingContext;
 import java.util.Objects;
@@ -9,6 +10,7 @@ public final class Line implements Figure {
 	private Point2 start;
 	private Point2 end;
 	private float lineWeight;
+	private Color colour;
 
 	/** Skapar en sträcka. Sammanfallande ändpunkter är tillåtna. */
 	public Line(Point2 start, Point2 end) {
@@ -20,11 +22,12 @@ public final class Line implements Figure {
 		this.start = Objects.requireNonNull(start, "start");
 		this.end = Objects.requireNonNull(end, "end");
 		this.lineWeight = lineWeight;
+		colour = Color.BLACK;
 	}
 
 	@Override
 	public void draw(DrawingContext context) {
-		context.line(start, end, lineWeight);
+		context.line(start, end, lineWeight, colour);
 	}
 
 	@Override

@@ -8,6 +8,7 @@ import commands.History;
 import rendering.DrawingContext;
 import java.util.List;
 import java.util.ArrayList;
+import java.awt.Color;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
@@ -31,9 +32,9 @@ public class RotateToolTest
     var rings = new ArrayList<Point2>();
     tool.drawPreview(new DrawingContext()
       {
-      public void line(Point2 x,Point2 y, float lineWidth) { }
-      public void polygon(List<Point2> points, float lineWidth) { fail("Gruppen innehåller bara cirklar."); }
-      public void circle(Point2 center,double radius, float lineWidth) { rings.add(center); }
+      public void line(Point2 x,Point2 y, float lineWidth, Color colour) { }
+      public void polygon(List<Point2> points, float lineWidth, Color colour) { fail("Gruppen innehåller bara cirklar."); }
+      public void circle(Point2 center,double radius, float lineWidth, Color colour) { rings.add(center); }
       });
     assertEquals(2,rings.size());
     assertEquals(20,rings.get(0).x(),1e-8); assertEquals(10,rings.get(0).y(),1e-8);
@@ -65,9 +66,9 @@ public class RotateToolTest
     var polygons = new ArrayList<List<Point2>>();
     tool.drawPreview(new DrawingContext()
       {
-      public void line(Point2 a,Point2 b, float lineWidth) { }
-      public void circle(Point2 center,double radius, float lineWidth) { fail("Fel ritoperation."); }
-      public void polygon(List<Point2> points, float lineWidth) { polygons.add(List.copyOf(points)); }
+      public void line(Point2 a,Point2 b, float lineWidth, Color colour) { }
+      public void circle(Point2 center,double radius, float lineWidth, Color colour) { fail("Fel ritoperation."); }
+      public void polygon(List<Point2> points, float lineWidth, Color colour) { polygons.add(List.copyOf(points)); }
       });
     assertEquals(1,polygons.size()); assertEquals(4,polygons.get(0).size());
     for (Point2 p : polygons.get(0))

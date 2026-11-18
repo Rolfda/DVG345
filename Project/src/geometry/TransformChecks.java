@@ -1,5 +1,6 @@
 package geometry;
 
+import java.awt.Color;
 import figures.Drawable;
 import rendering.DrawingContext;
 
@@ -27,16 +28,16 @@ public final class TransformChecks {
 
 	private static void check(Drawable figure, java.util.function.UnaryOperator<Point2> transform) {
 		figure.draw(new DrawingContext() {
-			public void line(Point2 start, Point2 end, float lineWidth) {
+			public void line(Point2 start, Point2 end, float lineWidth, Color colour) {
 				transform.apply(start);
 				transform.apply(end);
 			}
 
-			public void circle(Point2 center, double radius, float lineWidth) {
+			public void circle(Point2 center, double radius, float lineWidth, Color colour) {
 				transform.apply(center);
 			}
 
-			public void polygon(java.util.List<Point2> vertices, float lineWidth) {
+			public void polygon(java.util.List<Point2> vertices, float lineWidth, Color colour) {
 				var points = java.util.List.copyOf(vertices);
 				if (points.size() < 3)
 					throw new IllegalArgumentException("Minst tre hörn krävs.");

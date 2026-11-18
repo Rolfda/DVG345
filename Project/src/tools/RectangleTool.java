@@ -1,5 +1,6 @@
 package tools;
 
+import java.awt.Color;
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -69,7 +70,7 @@ public class RectangleTool implements Tool {
 		if (vertices[0] != null && vertices[1] != null && vertices[2] != null && vertices[3] != null) {
 			double length = vertices[0].distance(vertices[2]);
 			if (length > 0)
-				context.polygon(Arrays.asList(vertices), 1f);
+				context.polygon(Arrays.asList(vertices), 1f, Color.BLACK);
 		}
 	}
 }

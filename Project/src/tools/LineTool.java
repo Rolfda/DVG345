@@ -1,5 +1,6 @@
 package tools;
 
+import java.awt.Color;
 import java.util.Objects;
 
 import commands.AddCommand;
@@ -62,7 +63,7 @@ public class LineTool implements Tool{
 		if (start != null && end != null) {
 			double length = start.distance(end);
 			if (length > 0)
-				context.line(start, end, 1f);
+				context.line(start, end, 1f, Color.BLACK);
 		}
 	}
 

@@ -1,5 +1,7 @@
 package tools;
 
+import java.awt.Color;
+
 import figures.CompositeFigure;
 import figures.Figure;
 import geometry.HitTest;
@@ -122,8 +124,8 @@ public final class RotationGesture {
 	public void drawGuide(DrawingContext context) {
 		if (!active())
 			return;
-		context.line(pivot.translated(-5, 0), pivot.translated(5, 0), 1f);
-		context.line(pivot.translated(0, -5), pivot.translated(0, 5),1f);
-		context.line(pivot, pointer,1f);
+		context.line(pivot.translated(-5, 0), pivot.translated(5, 0), 1f, Color.BLACK);
+		context.line(pivot.translated(0, -5), pivot.translated(0, 5),1f, Color.BLACK);
+		context.line(pivot, pointer,1f, Color.BLACK);
 	}
 }

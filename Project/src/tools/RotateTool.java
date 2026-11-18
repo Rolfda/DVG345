@@ -5,6 +5,7 @@ import java.util.List;
 import commands.History;
 import commands.RotateCommand;
 import geometry.Point2;
+import java.awt.Color;
 import model.DrawingDocument;
 import model.Selection;
 import rendering.DrawingContext;
@@ -66,18 +67,18 @@ public final class RotateTool implements Tool {
 
 		gesture.target().draw(new DrawingContext() {
 			@Override
-			public void line(Point2 a, Point2 b, float lineWidth) {
-				context.line(a.rotated(radians, pivot), b.rotated(radians, pivot), lineWidth);
+			public void line(Point2 a, Point2 b, float lineWidth, Color colour) {
+				context.line(a.rotated(radians, pivot), b.rotated(radians, pivot), lineWidth, colour);
 			}
 
 			@Override
-			public void circle(Point2 center, double radius, float lineWidth) {
-				context.circle(center.rotated(radians, pivot), radius, lineWidth);
+			public void circle(Point2 center, double radius, float lineWidth, Color colour) {
+				context.circle(center.rotated(radians, pivot), radius, lineWidth, colour);
 			}
 
 			@Override
-			public void polygon(List<Point2> vertices, float lineWidth) {
-				context.polygon(vertices.stream().map(p -> p.rotated(radians, pivot)).toList(), lineWidth);
+			public void polygon(List<Point2> vertices, float lineWidth, Color colour) {
+				context.polygon(vertices.stream().map(p -> p.rotated(radians, pivot)).toList(), lineWidth, colour);
 			}
 		});
 		gesture.drawGuide(context);
