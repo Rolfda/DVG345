@@ -32,6 +32,7 @@ public class SquareTool implements Tool{
 
 	@Override
 	public void dragged(Point2 point) {
+		Objects.requireNonNull(point);
 		end = point;
 		double side=topLeft.distance(point);
 		vertices[1]=new Point2(topLeft.x()+side, topLeft.y());

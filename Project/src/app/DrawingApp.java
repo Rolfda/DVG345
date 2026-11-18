@@ -8,6 +8,7 @@ import tools.RectangleTool;
 import tools.LineTool;
 import tools.RotateTool;
 import tools.SquareTool;
+import tools.TriangleTool;
 
 import java.awt.BorderLayout;
 import javax.swing.*;
@@ -33,6 +34,7 @@ public final class DrawingApp {
 			JButton line = new JButton("Line");
 			JButton rectangle = new JButton("Rectangle");
 			JButton square = new JButton("Square");
+			JButton triangle = new JButton("Triangle");
 			move.addActionListener(event -> {
 				panel.setTool(new MoveTool(document, selection, history));
 				status.setText("Verktyg: Flytta");
@@ -53,11 +55,16 @@ public final class DrawingApp {
 				panel.setTool(new SquareTool(document, history));
 				status.setText("Verktyg: Square");
 			});
+			triangle.addActionListener(event ->{
+				panel.setTool(new TriangleTool(document, history));
+				status.setText("Verktyg: Triangle");
+			});
 			toolbar.add(move);
 			toolbar.add(circle);
 			toolbar.add(line);
 			toolbar.add(rectangle);
 			toolbar.add(square);
+			toolbar.add(triangle);
 			JButton group = new JButton("Gruppera");
 			JButton split = new JButton("Dela upp");
 			group.addActionListener(event -> {
