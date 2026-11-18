@@ -4,6 +4,7 @@ import model.DrawingDocument;
 import model.Selection;
 import tools.CircleTool;
 import tools.MoveTool;
+import tools.LineTool;
 import tools.RotateTool;
 import java.awt.BorderLayout;
 import javax.swing.*;
@@ -26,6 +27,7 @@ public final class DrawingApp {
 			var status = new JLabel("Verktyg: Flytta");
 			JButton move = new JButton("Flytta / markera");
 			JButton circle = new JButton("Cirkel");
+			JButton line = new JButton("Line");
 			move.addActionListener(event -> {
 				panel.setTool(new MoveTool(document, selection, history));
 				status.setText("Verktyg: Flytta");
@@ -34,8 +36,13 @@ public final class DrawingApp {
 				panel.setTool(new CircleTool(document, history));
 				status.setText("Verktyg: Cirkel");
 			});
+			line.addActionListener(event ->{
+				panel.setTool(new LineTool(document, history));
+				status.setText("Verktyg: Line");
+			});
 			toolbar.add(move);
 			toolbar.add(circle);
+			toolbar.add(line);
 			JButton group = new JButton("Gruppera");
 			JButton split = new JButton("Dela upp");
 			group.addActionListener(event -> {
