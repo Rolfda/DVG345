@@ -4,6 +4,8 @@ import figures.Figure;
 import geometry.Point2;
 import model.DrawingDocument;
 import model.Selection;
+import rendering.DrawingContext;
+import style.FigureStyle;
 import tools.Tool;
 import java.awt.*;
 import java.awt.event.*;
@@ -93,11 +95,30 @@ public final class DrawingPanel extends JPanel {
 			copy.setColor(Color.BLACK);
 			for (Figure figure : document.figures())
 				figure.draw(context);
-			copy.setColor(new Color(0, 110, 190));
-			copy.setStroke(new BasicStroke(2));
+
+			DrawingContext selectionContext = new DrawingContext() {
+				private FigureStyle highlightStyle(FigureStyle style) {
+					return new FigureStyle(new Color(0, 110, 190), style.lineWeight() + 2f, style.filled());
+				}
+
+				@Override
+				public void line(Point2 start, Point2 end, FigureStyle style) {
+					context.line(start, end, highlightStyle(style));
+				}
+
+				@Override
+				public void circle(Point2 center, double radius, FigureStyle style) {
+					context.circle(center, radius, highlightStyle(style));
+				}
+
+				@Override
+				public void polygon(List<Point2> vertices, FigureStyle style) {
+					context.polygon(vertices, highlightStyle(style));
+				}
+			};
+
 			for (Figure figure : selection.figures())
-				figure.draw(context);
-			copy.setColor(new Color(210, 90, 0));
+				figure.draw(selectionContext);
 			if (tool != null)
 				tool.drawPreview(context);
 		} finally {

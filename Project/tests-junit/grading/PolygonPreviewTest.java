@@ -4,7 +4,6 @@ import geometry.Point2;
 import rendering.DrawingContext;
 import java.util.List;
 import java.util.ArrayList;
-import java.awt.Color;
 import style.FigureStyle;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;

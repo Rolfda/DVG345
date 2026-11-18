@@ -1,6 +1,5 @@
 package geometry;
 
-import java.awt.Color;
 import figures.Drawable;
 import rendering.DrawingContext;
 import style.FigureStyle;

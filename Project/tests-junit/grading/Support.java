@@ -6,7 +6,6 @@ import style.FigureStyle;
 import java.util.ArrayList;
 import java.util.List;
 import java.lang.reflect.Modifier;
-import java.awt.Color;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Testdubbel för geometri och kontroll av det uttryckliga inkapslingskravet.

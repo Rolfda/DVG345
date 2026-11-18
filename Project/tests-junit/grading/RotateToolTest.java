@@ -9,7 +9,6 @@ import rendering.DrawingContext;
 import style.FigureStyle;
 import java.util.List;
 import java.util.ArrayList;
-import java.awt.Color;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;

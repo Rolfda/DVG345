@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import figures.*;
 import geometry.Point2;
 import java.util.List;
-import java.awt.Color;
 import style.FigureStyle;
 
 @Timeout(5)

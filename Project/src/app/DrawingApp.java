@@ -107,7 +107,7 @@ public final class DrawingApp {
 			});
 			toolbar.add(rotate);
 			panel.setTool(new MoveTool(document, selection, history));
-			JFrame frame = new JFrame("DVG345 – labb 4");
+			JFrame frame = new JFrame("DVG345 – Projekt");
 			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 			frame.add(toolbar, BorderLayout.NORTH);
 			frame.add(panel, BorderLayout.CENTER);

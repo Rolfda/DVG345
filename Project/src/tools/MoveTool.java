@@ -1,4 +1,5 @@
 package tools;
+
 import figures.Figure;
 import commands.History;
 import commands.MoveCommand;
@@ -10,7 +11,8 @@ import java.awt.Color;
 import rendering.DrawingContext;
 import style.FigureStyle;
 
-/** Exempel på State. V2–V3 flyttar direkt; Escape avslutar gesten.
+/**
+ * Exempel på State. V2–V3 flyttar direkt; Escape avslutar gesten.
  * V4 ersätter detta med avbrytbar förhandsvisning och ett kommando.
  */
 public final class MoveTool implements Tool {
@@ -78,17 +80,20 @@ public final class MoveTool implements Tool {
 			target.draw(new DrawingContext() {
 				@Override
 				public void line(Point2 a, Point2 b, FigureStyle style) {
-					context.line(a.translated(dx, dy), b.translated(dx, dy), style);
+					context.line(a.translated(dx, dy), b.translated(dx, dy),
+							new FigureStyle(Color.GRAY, style.lineWeight(), style.filled()));
 				}
 
 				@Override
 				public void polygon(java.util.List<Point2> vertices, FigureStyle style) {
-					context.polygon(vertices.stream().map(p -> p.translated(dx, dy)).toList(), style);
+					context.polygon(vertices.stream().map(p -> p.translated(dx, dy)).toList(),
+							new FigureStyle(Color.GRAY, style.lineWeight(), style.filled()));
 				}
 
 				@Override
 				public void circle(Point2 center, double radius, FigureStyle style) {
-					context.circle(center.translated(dx, dy), radius, style);
+					context.circle(center.translated(dx, dy), radius,
+							new FigureStyle(Color.GRAY, style.lineWeight(), style.filled()));
 				}
 			});
 		}
