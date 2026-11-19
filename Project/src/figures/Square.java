@@ -35,6 +35,11 @@ public final class Square implements Figure {
 	}
 
 	@Override
+	public void setStyle(FigureStyle style) {
+		rectangle.setStyle(style);
+	}
+
+	@Override
 	public void move(double dx, double dy) {
 		rectangle.move(dx, dy);
 	}

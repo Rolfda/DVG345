@@ -20,6 +20,7 @@ public final class Circle implements Figure {
 
 	public Circle(Point2 center, double radius, FigureStyle style) {
 		Objects.requireNonNull(center);
+		Objects.requireNonNull(style);
 		if (!Double.isFinite(radius) || radius <= 0 ) {
 			throw new IllegalArgumentException("Radie måste vara positiv och ändlig.");
 		}
@@ -37,6 +38,12 @@ public final class Circle implements Figure {
 	@Override
 	public Point2 getCenter() {
 		return center;
+	}
+
+	@Override
+	public void setStyle(FigureStyle style) {
+		Objects.requireNonNull(style);
+		this.style = style;
 	}
 	
 	@Override

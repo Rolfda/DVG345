@@ -11,14 +11,13 @@ import model.DrawingDocument;
 import rendering.DrawingContext;
 import style.FigureStyle;
 
-public class LineTool implements Tool{
-	
+public class LineTool implements Tool {
+
 	private final DrawingDocument document;
 	private final History history;
 	private Point2 start;
 	private Point2 end;
-	
-	
+
 	public LineTool(DrawingDocument document, History history) {
 		this.document = document;
 		this.history = history;
@@ -26,26 +25,27 @@ public class LineTool implements Tool{
 
 	@Override
 	public void pressed(Point2 point, boolean extend) {
-		// TODO Auto-generated method stub
-		start=point;
-		end=point;
+		start = point;
+		end = point;
 	}
 
 	@Override
 	public void dragged(Point2 point) {
-		// TODO Auto-generated method stub
-		end=point;
+		end = point;
 	}
 
 	@Override
 	public void released(Point2 point) {
-		// TODO Auto-generated method stub
 		Objects.requireNonNull(point);
 		if (start != null) {
 			double length = start.distance(point);
 			if (length > 0) {
-				end=new Point2(point.x(),point.y());
-				history.execute(new AddCommand(document, new Line(start, end)));
+				try {
+					end = new Point2(point.x(), point.y());
+					history.execute(new AddCommand(document, new Line(start, end)));
+				} catch (IllegalArgumentException e) {
+					cancel();
+				}
 			}
 		}
 		cancel();
@@ -53,9 +53,8 @@ public class LineTool implements Tool{
 
 	@Override
 	public void cancel() {
-		// TODO Auto-generated method stub
-		start=null;
-		end=null;
+		start = null;
+		end = null;
 	}
 
 	@Override

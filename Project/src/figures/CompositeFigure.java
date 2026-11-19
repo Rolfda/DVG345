@@ -3,6 +3,8 @@ package figures;
 import geometry.Point2;
 import geometry.TransformChecks;
 import rendering.DrawingContext;
+import style.FigureStyle;
+
 import java.util.List;
 import java.util.Objects;
 
@@ -26,6 +28,13 @@ public final class CompositeFigure implements Figure {
 	public void draw(DrawingContext context) {
 		for (Figure figure : parts) {
 			figure.draw(context);
+		}
+	}
+
+	@Override
+	public void setStyle(FigureStyle style) {
+		for (Figure figure : parts) {
+			figure.setStyle(style);
 		}
 	}
 

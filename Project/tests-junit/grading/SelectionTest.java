@@ -23,6 +23,7 @@ public class SelectionTest
     public void move(double dx,double dy) { throw new UnsupportedOperationException(); }
     public void rotate(double radians) { throw new UnsupportedOperationException(); }
     public void rotate(double radians,Point2 pivot) { throw new UnsupportedOperationException(); }
+    public void setStyle(FigureStyle style) { throw new UnsupportedOperationException(); }
     }
 
   @Test @DisplayName("Selection.contains jämför identitet och ändrar inte markeringen")

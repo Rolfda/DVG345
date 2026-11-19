@@ -12,13 +12,11 @@ import java.util.Objects;
 /** Infrastruktur: översätter ritportens operationer till Java2D. */
 public final class AwtDrawingContext implements DrawingContext {
 	private final Graphics2D graphics;
-	private final BasicStroke defaultStroke;
-	private final Color defaultColor;
+	private final FigureStyle defaultStyle;
 
 	public AwtDrawingContext(Graphics2D graphics) {
 		this.graphics = Objects.requireNonNull(graphics);
-		defaultStroke = new BasicStroke(1f);
-		defaultColor = Color.BLACK;
+		defaultStyle = new FigureStyle(Color.BLACK, 1f, false);
 	}
 
 	@Override
@@ -58,7 +56,6 @@ public final class AwtDrawingContext implements DrawingContext {
 	}
 
 	private void resetStyle() {
-		graphics.setStroke(defaultStroke);
-		graphics.setColor(defaultColor);
+		setStyle(defaultStyle);
 	}
 }

@@ -29,6 +29,7 @@ public final class DrawingApp {
 			var history = new History();
 			var toolbar = new JPanel();
 			var status = new JLabel("Verktyg: Flytta");
+
 			JButton move = new JButton("Flytta / markera");
 			JButton circle = new JButton("Cirkel");
 			JButton line = new JButton("Line");
@@ -65,6 +66,7 @@ public final class DrawingApp {
 			toolbar.add(rectangle);
 			toolbar.add(square);
 			toolbar.add(triangle);
+
 			JButton group = new JButton("Gruppera");
 			JButton split = new JButton("Dela upp");
 			group.addActionListener(event -> {
@@ -81,6 +83,7 @@ public final class DrawingApp {
 			});
 			toolbar.add(group);
 			toolbar.add(split);
+
 			JButton undo = new JButton("Ångra");
 			JButton redo = new JButton("Gör om");
 			undo.addActionListener(event -> {
@@ -97,6 +100,7 @@ public final class DrawingApp {
 			});
 			toolbar.add(undo);
 			toolbar.add(redo);
+
 			JButton rotate = new JButton("Rotera");
 			rotate.setToolTipText(
 					"Markera en figur eller grupp och dra runt dess centrum. Shift-klick bygger markering.");
@@ -106,6 +110,7 @@ public final class DrawingApp {
 						"Rotera: dra runt markerade figurers centrum; Shift-klick markerar flera. Esc avslutar.");
 			});
 			toolbar.add(rotate);
+
 			panel.setTool(new MoveTool(document, selection, history));
 			JFrame frame = new JFrame("DVG345 – Projekt");
 			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

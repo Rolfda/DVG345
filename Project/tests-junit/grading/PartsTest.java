@@ -2,6 +2,7 @@ package grading;
 import figures.*;
 import geometry.Point2;
 import rendering.DrawingContext;
+import style.FigureStyle;
 import model.DrawingDocument;
 import model.Selection;
 import model.Groups;
@@ -87,6 +88,7 @@ public class PartsTest
     public void move(double dx,double dy) { throw new UnsupportedOperationException(); }
     public void rotate(double radians) { throw new UnsupportedOperationException(); }
     public void rotate(double radians,Point2 pivot) { throw new UnsupportedOperationException(); }
+    public void setStyle(FigureStyle style) { throw new UnsupportedOperationException(); }
     }
 
   @Test @DisplayName("Groups.ungroup använder Figure.parts även för andra Figure-implementationer")

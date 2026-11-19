@@ -19,9 +19,20 @@ public final class Line implements Figure {
 	}
 
 	public Line(Point2 start, Point2 end, FigureStyle style) {
-
+		Objects.requireNonNull(style);
 		this.start = Objects.requireNonNull(start, "start");
 		this.end = Objects.requireNonNull(end, "end");
+		this.style = style;
+	}
+	
+	@Override
+	public Point2 getCenter() {
+		return start.midpoint(end);
+	}
+
+	@Override
+	public void setStyle(FigureStyle style) {
+		Objects.requireNonNull(style);
 		this.style = style;
 	}
 
@@ -36,11 +47,6 @@ public final class Line implements Figure {
 		Point2 nextEnd = end.translated(dx, dy);
 		start = nextStart;
 		end = nextEnd;
-	}
-
-	@Override
-	public Point2 getCenter() {
-		return start.midpoint(end);
 	}
 
 	@Override

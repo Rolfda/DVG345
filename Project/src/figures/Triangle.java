@@ -16,6 +16,7 @@ public class Triangle implements Figure {
 	}
 
 	public Triangle(Point2 A, Point2 B, Point2 C, FigureStyle style) {
+		Objects.requireNonNull(style);
 		Objects.requireNonNull(A);
 		Objects.requireNonNull(B);
 		Objects.requireNonNull(C);
@@ -46,6 +47,12 @@ public class Triangle implements Figure {
 		double y = vertices[0].y() / 3 + vertices[1].y() / 3 + vertices[2].y() / 3;
 
 		return new Point2(x, y);
+	}
+
+	@Override
+	public void setStyle(FigureStyle style) {
+		Objects.requireNonNull(style);
+		this.style = style;
 	}
 
 	@Override

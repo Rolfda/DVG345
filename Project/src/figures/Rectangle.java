@@ -22,6 +22,7 @@ public final class Rectangle implements Figure {
 
 	public Rectangle(Point2 topLeft, double width, double height, FigureStyle style) {
 		Objects.requireNonNull(topLeft);
+		Objects.requireNonNull(style);
 
 		if (width <= 0 || height <= 0 || !Double.isFinite(topLeft.x() + width)
 				|| !Double.isFinite(topLeft.y() + height)) {
@@ -38,7 +39,8 @@ public final class Rectangle implements Figure {
 
 	public Rectangle(Point2[] vertices, FigureStyle style) {
 		Objects.requireNonNull(vertices);
-		
+		Objects.requireNonNull(style);
+
 		for (Point2 point2 : vertices) {
 			Objects.requireNonNull(point2);
 		}
@@ -61,6 +63,12 @@ public final class Rectangle implements Figure {
 	@Override
 	public Point2 getCenter() {
 		return vertices[0].midpoint(vertices[2]);
+	}
+
+	@Override
+	public void setStyle(FigureStyle style) {
+		Objects.requireNonNull(style);
+		this.style = style;
 	}
 
 	@Override
