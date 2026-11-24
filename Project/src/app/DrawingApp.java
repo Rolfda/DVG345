@@ -3,6 +3,7 @@ package app;
 import model.DrawingDocument;
 import model.Selection;
 import tools.CircleTool;
+import tools.EquilateralTriangleTool;
 import tools.MoveTool;
 import tools.RectangleTool;
 import tools.LineTool;
@@ -36,6 +37,7 @@ public final class DrawingApp {
 			JButton rectangle = new JButton("Rectangle");
 			JButton square = new JButton("Square");
 			JButton triangle = new JButton("Triangle");
+			JButton equilateralTriangle = new JButton("Likbent triangel");
 			move.addActionListener(event -> {
 				panel.setTool(new MoveTool(document, selection, history));
 				status.setText("Verktyg: Flytta");
@@ -60,12 +62,17 @@ public final class DrawingApp {
 				panel.setTool(new TriangleTool(document, history));
 				status.setText("Verktyg: Triangle");
 			});
+			equilateralTriangle.addActionListener(event -> {
+				panel.setTool(new EquilateralTriangleTool(document, history));
+				status.setText("Verktyg: Equilateral triangle");
+			});
 			toolbar.add(move);
 			toolbar.add(circle);
 			toolbar.add(line);
 			toolbar.add(rectangle);
 			toolbar.add(square);
 			toolbar.add(triangle);
+			toolbar.add(equilateralTriangle);
 
 			JButton group = new JButton("Gruppera");
 			JButton split = new JButton("Dela upp");

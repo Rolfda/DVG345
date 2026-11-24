@@ -1,0 +1,71 @@
+package tools;
+
+import java.awt.Color;
+import java.util.Arrays;
+import java.util.Objects;
+
+import commands.AddCommand;
+import commands.History;
+import figures.Triangle;
+import geometry.Point2;
+import model.DrawingDocument;
+import rendering.DrawingContext;
+import style.FigureStyle;
+
+public class EquilateralTriangleTool implements Tool {
+	private final DrawingDocument document;
+	private final History history;
+	private Point2[] vertices;
+
+	public EquilateralTriangleTool(DrawingDocument document, History history) {
+		this.document = document;
+		this.history = history;
+		vertices = new Point2[3];
+	}
+
+	@Override
+	public void pressed(Point2 point, boolean extend) {
+		Objects.requireNonNull(point);
+		vertices[0] = point;
+	}
+
+	@Override
+	public void dragged(Point2 point) {
+		Objects.requireNonNull(point);
+		vertices[1] = point;
+		vertices[2] = point.rotated(Math.PI / 3.0, vertices[0]);
+	}
+
+	@Override
+	public void released(Point2 point) {
+		Objects.requireNonNull(point);
+		if (vertices[0] != null) {
+			double side = vertices[0].distance(point);
+			if (side > 0) {
+				// TODO: read current selected style.
+				try {
+					history.execute(new AddCommand(document, new Triangle(vertices[0], vertices[1], vertices[2])));
+				} catch (IllegalArgumentException e) {
+					cancel();
+				}
+			}
+		}
+		cancel();
+	}
+
+	@Override
+	public void cancel() {
+		for (int i = 0; i < vertices.length; i++) {
+			vertices[i] = null;
+		}
+	}
+
+	@Override
+	public void drawPreview(DrawingContext context) {
+		if (vertices[0] != null && vertices[1] != null && vertices[2] != null) {
+			double length = vertices[0].distance(vertices[1]);
+			if (length > 0)
+				context.polygon(Arrays.asList(vertices), new FigureStyle(Color.BLACK, 1f, false));
+		}
+	}
+}
