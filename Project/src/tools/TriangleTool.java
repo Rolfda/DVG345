@@ -33,6 +33,8 @@ public class TriangleTool implements Tool {
 	@Override
 	public void dragged(Point2 point) {
 		Objects.requireNonNull(point);
+		if (vertices[0] == null) return;
+		
 		double base = vertices[0].x() - point.x();
 		double height = vertices[0].y() - point.y();
 		vertices[1] = new Point2(vertices[0].x() - base, vertices[0].y());

@@ -32,6 +32,8 @@ public class EquilateralTriangleTool implements Tool {
 	@Override
 	public void dragged(Point2 point) {
 		Objects.requireNonNull(point);
+		if (vertices[0] == null) return;
+		
 		vertices[1] = point;
 		vertices[2] = point.rotated(Math.PI / 3.0, vertices[0]);
 	}

@@ -2,6 +2,7 @@ package app;
 
 import model.DrawingDocument;
 import model.Selection;
+import style.FigureStyle;
 import tools.CircleTool;
 import tools.EquilateralTriangleTool;
 import tools.MoveTool;
@@ -12,8 +13,11 @@ import tools.SquareTool;
 import tools.TriangleTool;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import javax.swing.*;
 import commands.History;
+import commands.StyleCommand;
+import figures.Figure;
 import commands.GroupCommand;
 
 /** Kopplingspunkt för dokument, verktyg och vy. */
@@ -30,6 +34,7 @@ public final class DrawingApp {
 			var history = new History();
 			var toolbar = new JPanel();
 			var status = new JLabel("Verktyg: Flytta");
+			var style = new JLabel("Style");
 
 			JButton move = new JButton("Flytta / markera");
 			JButton circle = new JButton("Cirkel");
@@ -46,19 +51,19 @@ public final class DrawingApp {
 				panel.setTool(new CircleTool(document, history));
 				status.setText("Verktyg: Cirkel");
 			});
-			line.addActionListener(event ->{
+			line.addActionListener(event -> {
 				panel.setTool(new LineTool(document, history));
 				status.setText("Verktyg: Line");
 			});
-			rectangle.addActionListener(event ->{
+			rectangle.addActionListener(event -> {
 				panel.setTool(new RectangleTool(document, history));
 				status.setText("Verktyg: Rectangle");
 			});
-			square.addActionListener(event ->{
+			square.addActionListener(event -> {
 				panel.setTool(new SquareTool(document, history));
 				status.setText("Verktyg: Square");
 			});
-			triangle.addActionListener(event ->{
+			triangle.addActionListener(event -> {
 				panel.setTool(new TriangleTool(document, history));
 				status.setText("Verktyg: Triangle");
 			});
@@ -117,6 +122,15 @@ public final class DrawingApp {
 						"Rotera: dra runt markerade figurers centrum; Shift-klick markerar flera. Esc avslutar.");
 			});
 			toolbar.add(rotate);
+
+			JButton setStyle = new JButton("Change style");
+			setStyle.addActionListener(event -> {
+				for (Figure figure : selection.figures()) {
+					history.execute(new StyleCommand(document, figure, new FigureStyle(Color.RED, 3f, false)));
+				}
+			});
+			toolbar.add(setStyle);
+			toolbar.add(style);
 
 			panel.setTool(new MoveTool(document, selection, history));
 			JFrame frame = new JFrame("DVG345 – Projekt");
