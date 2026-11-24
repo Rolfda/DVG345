@@ -1,6 +1,7 @@
 package grading;
 import figures.Figure;
 import figures.CompositeFigure;
+import figures.FigureData;
 import geometry.Point2;
 import rendering.DrawingContext;
 import style.FigureStyle;
@@ -18,17 +19,19 @@ public class SelectionTest
   /** Två olika objekt kan vara lika enligt equals. Testet gäller bara markering. */
   private record EqualFigure(int value) implements Figure
     {
+    private record Data(int value) implements FigureData
+      {
+      public Figure toFigure() { return new EqualFigure(value); }
+      }
+
     public Point2 getCenter() { return new Point2(value,0); }
     public void draw(DrawingContext context) { context.circle(getCenter(),1, new FigureStyle(Color.BLACK, 1f, false)); }
     public void move(double dx,double dy) { throw new UnsupportedOperationException(); }
     public void rotate(double radians) { throw new UnsupportedOperationException(); }
     public void rotate(double radians,Point2 pivot) { throw new UnsupportedOperationException(); }
     public void setStyle(FigureStyle style) { throw new UnsupportedOperationException(); }
-	@Override
-	public void scale(double factor) {
-		// TODO Auto-generated method stub
-		
-	}
+    public FigureData toData() { return new Data(value); }
+	  public void scale(double factor) {}
     }
 
   @Test @DisplayName("Selection.contains jämför identitet och ändrar inte markeringen")

@@ -15,6 +15,21 @@ import java.util.Objects;
 public final class CompositeFigure implements Figure {
 	private final List<Figure> parts;
 
+	public record Data(List<FigureData> parts) implements FigureData {
+		public Data {
+			parts = List.copyOf(parts);
+		}
+
+		@Override
+		public CompositeFigure toFigure() {
+			return new CompositeFigure(this);
+		}
+	}
+
+	public CompositeFigure(Data data) {
+		this(data.parts().stream().map(FigureData::toFigure).toList());
+	}
+
 	public CompositeFigure(List<Figure> parts) {
 		this.parts = List.copyOf(parts);
 	}
@@ -22,6 +37,11 @@ public final class CompositeFigure implements Figure {
 	@Override
 	public List<Figure> parts() {
 		return parts;
+	}
+
+	@Override
+	public Data toData() {
+		return new Data(parts.stream().map(Figure::toData).toList());
 	}
 
 	@Override
@@ -54,8 +74,8 @@ public final class CompositeFigure implements Figure {
 		double y = 0;
 
 		for (Figure figure : parts) {
-			x += figure.getCenter().x()/parts.size();
-			y += figure.getCenter().y()/parts.size();
+			x += figure.getCenter().x() / parts.size();
+			y += figure.getCenter().y() / parts.size();
 		}
 		return new Point2(x, y);
 	}
@@ -68,7 +88,8 @@ public final class CompositeFigure implements Figure {
 	@Override
 	public void rotate(double radians, Point2 pivot) {
 		Objects.requireNonNull(pivot);
-		if(!Double.isFinite(radians)) throw new IllegalArgumentException();
+		if (!Double.isFinite(radians))
+			throw new IllegalArgumentException();
 
 		for (Figure figure : parts) {
 			TransformChecks.rotation(figure, radians, pivot);
@@ -79,12 +100,12 @@ public final class CompositeFigure implements Figure {
 	}
 
 	/**
-	 * för att delarna ska hålla ihop skalas de först kring sitt eget centrum, 
+	 * för att delarna ska hålla ihop skalas de först kring sitt eget centrum,
 	 * och flyttas sedan så de stämmer överens med den sammansatta figurens centrum.
 	 */
 	@Override
 	public void scale(double factor) {
-		//TODO TransformChecks?
+		// TODO TransformChecks?
 		Point2 originalCenter = getCenter();
 		for (Figure figure : parts) {
 			Point2 oldCenter = figure.getCenter();
@@ -93,8 +114,6 @@ public final class CompositeFigure implements Figure {
 			double dx = newCenter.x() - figure.getCenter().x();
 			double dy = newCenter.y() - figure.getCenter().y();
 			figure.move(dx, dy);
-
 		}
-		
 	}
 }

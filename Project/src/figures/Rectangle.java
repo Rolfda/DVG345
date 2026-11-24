@@ -15,6 +15,17 @@ public final class Rectangle implements Figure {
 	private Point2[] vertices;
 	private FigureStyle style;
 
+	public record Data(Point2[] vertices, FigureStyle style) implements FigureData {
+		@Override 
+		public Rectangle toFigure() {
+			return new Rectangle(this);
+		}
+	}
+
+	public Rectangle(Data data) {
+		this(data.vertices(), data.style());
+	}
+
 	/** Skapar rektangeln. Även de beräknade hörnen måste vara ändliga. */
 	public Rectangle(Point2 topLeft, double width, double height) {
 		this(topLeft, width, height, new FigureStyle(Color.BLACK, 1f, false));
@@ -53,6 +64,11 @@ public final class Rectangle implements Figure {
 			this.vertices[i] = vertices[i];
 		}
 		this.style = style;
+	}
+
+	@Override 
+	public Data toData() {
+		return new Data(vertices, style);
 	}
 
 	@Override

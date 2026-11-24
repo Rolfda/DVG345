@@ -12,7 +12,18 @@ public final class Line implements Figure {
 	private Point2 start;
 	private Point2 end;
 	private FigureStyle style;
-	
+
+	public record Data(Point2 start, Point2 end, FigureStyle style) implements FigureData {
+		@Override
+		public Line toFigure() {
+			return new Line(this);
+		}
+	}
+
+	public Line(Data data) {
+		this(data.start(), data.end());
+	}
+
 	/** Skapar en sträcka. Sammanfallande ändpunkter är tillåtna. */
 	public Line(Point2 start, Point2 end) {
 		this(start, end, new FigureStyle(Color.BLACK, 1f, false));
@@ -24,7 +35,12 @@ public final class Line implements Figure {
 		this.end = Objects.requireNonNull(end, "end");
 		this.style = style;
 	}
-	
+
+	@Override
+	public Data toData() {
+		return new Data(start, end, style);
+	}
+
 	@Override
 	public Point2 getCenter() {
 		return start.midpoint(end);

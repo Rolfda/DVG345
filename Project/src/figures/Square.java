@@ -3,6 +3,7 @@ package figures;
 import geometry.Point2;
 import rendering.DrawingContext;
 import style.FigureStyle;
+import figures.Rectangle.Data;
 
 /** STUDENTUPPGIFT: axelparallell kvadrat med positiv, ändlig sidlängd. */
 public final class Square implements Figure {
@@ -22,6 +23,15 @@ public final class Square implements Figure {
 			throw new IllegalArgumentException();
 		}
 		rectangle = new Rectangle(vertices, style);
+	}
+
+	public Square(Data data) {
+		this(data.vertices(), data.style());
+	}
+
+	@Override
+	public Data toData() {
+		return rectangle.toData();
 	}
 
 	@Override
@@ -57,6 +67,5 @@ public final class Square implements Figure {
 	@Override
 	public void scale(double factor) {
 		rectangle.scale(factor);
-		
 	}
 }

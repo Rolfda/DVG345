@@ -9,6 +9,8 @@ import java.util.List;
 public interface Figure extends Drawable, Movable, Rotatable, Scalable {
 	Point2 getCenter();
 	void setStyle(FigureStyle style);
+	/** Exporterar modellvärden utan referenser till levande figurer. */
+  	FigureData toData();
 	/**
 	 * Returnerar direkta barn i ritordning utan att ändra figuren.
 	 * Ett löv har inga barn. Resultatlistans struktur kan inte ändras av klienten,

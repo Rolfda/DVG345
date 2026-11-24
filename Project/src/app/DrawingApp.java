@@ -38,24 +38,25 @@ public final class DrawingApp {
 			var toolbar = new JPanel();
 			var statusPanel = new JPanel(new GridLayout(3, 1));
 			var status = new JLabel("Verktyg: Flytta");
-			var statusColor = new JLabel("Färg: Svart");
-			var statusThickness = new JLabel("Tjockleck 1");
+			var colorStatus = new JLabel("Färg: Svart");
+			var lineWeightStatus = new JLabel("Tjocklek 1");
 			var style = new JLabel("Style");
 			var sideToolBar = new JPanel();
+			
 			statusPanel.add(status);
-			statusPanel.add(statusColor);
-			statusPanel.add(statusThickness);
+			statusPanel.add(colorStatus);
+			statusPanel.add(lineWeightStatus);
 			statusPanel.setVisible(true);
 
-			final JComboBox<String> shapes = new JComboBox<String>(new String[] { "Cirkel", "Rektangel", "Kvadrat",
-					"Linje", "Rätsidig triangel", "Likbent triangel" });
+			final JComboBox<String> shapes = new JComboBox<String>(new String[] {
+				"Cirkel", "Rektangel", "Kvadrat", "Linje", "Rätvinklig triangel", "Liksidig triangel" });
 			final JComboBox<String> colors = new JComboBox<String>(new String[] { "Svart", "Röd", "Grön", "Blå" });
-			final JComboBox<String> thickness = new JComboBox<String>(new String[] { "1", "2", "3", "4", "5" });
+			final JComboBox<String> lineWeights = new JComboBox<String>(new String[] { "1", "2", "3", "4", "5" });
 			sideToolBar.add(new JLabel("Figur:"));
 			sideToolBar.add(shapes);
 			sideToolBar.add(new JLabel("Färg"));
 			sideToolBar.add(colors);
-			sideToolBar.add(thickness);
+			sideToolBar.add(lineWeights);
 			JPanel controls = new JPanel(new BorderLayout(8, 12));
 			controls.add(sideToolBar, BorderLayout.NORTH);
 
@@ -67,51 +68,36 @@ public final class DrawingApp {
 				}
 				case 1 -> {
 					panel.setTool(new RectangleTool(document, history));
-					status.setText("Verktyg: Rectangle");
+					status.setText("Verktyg: Rektangel");
 				}
 				case 2 -> {
 					panel.setTool(new SquareTool(document, history));
-					status.setText("Verktyg: Square");
+					status.setText("Verktyg: Kvadrat");
 				}
 				case 3 -> {
 					panel.setTool(new LineTool(document, history));
-					status.setText("Verktyg: Line");
+					status.setText("Verktyg: Linje");
 				}
 				case 4 -> {
 					panel.setTool(new TriangleTool(document, history));
-					status.setText("Verktyg: Triangle");
+					status.setText("Verktyg: Rätvinklig triangel");
 				}
 				case 5 -> {
 					panel.setTool(new EquilateralTriangleTool(document, history));
-					status.setText("Verktyg: Equilateral triangle");
+					status.setText("Verktyg: Likvinklig triangel");
 				}
 				}
 			});
 			colors.addActionListener(event -> {
 				switch (colors.getSelectedIndex()) {
-				case 0 -> statusColor.setText("Färg: Svart");
-
-				case 1 -> statusColor.setText("Färg: Röd");
-
-				case 2 -> statusColor.setText("Färg: Grön");
-
-				case 3 -> statusColor.setText("Färg: Blå");
-
+				case 0 -> colorStatus.setText("Färg: Svart");
+				case 1 -> colorStatus.setText("Färg: Röd");
+				case 2 -> colorStatus.setText("Färg: Grön");
+				case 3 -> colorStatus.setText("Färg: Blå");
 				}
 			});
-			thickness.addActionListener(event -> {
-				switch (thickness.getSelectedIndex()) {
-				case 0 -> statusThickness.setText("Tjockleck 1");
-
-				case 1 -> statusThickness.setText("Tjockleck 2");
-
-				case 2 -> statusThickness.setText("Tjockleck 3");
-
-				case 3 -> statusThickness.setText("Tjockleck 4");
-
-				case 4 -> statusThickness.setText("Tjockleck 5");
-
-				}
+			lineWeights.addActionListener(event -> {
+				lineWeightStatus.setText("Tjocklek " + (lineWeights.getSelectedIndex() + 1));
 			});
 
 			JButton move = new JButton("Flytta / markera");
@@ -177,31 +163,18 @@ public final class DrawingApp {
 			JButton setStyle = new JButton("Change style");
 			setStyle.addActionListener(event -> {
 				Color color = Color.BLACK;
-				float lineThickness = 1f;
+				float lineWeight = 1f;
 				switch (colors.getSelectedIndex()) {
 				case 0 -> color = Color.BLACK;
-
 				case 1 -> color = Color.RED;
-
 				case 2 -> color = Color.GREEN;
-
 				case 3 -> color = Color.BLUE;
 				}
-				switch (thickness.getSelectedIndex()) {
-				case 0 -> lineThickness = 1f;
 
-				case 1 -> lineThickness = 2f;
-
-				case 2 -> lineThickness = 3f;
-
-				case 3 -> lineThickness = 4f;
-
-				case 4 -> lineThickness = 5f;
-
-				}
-
+				lineWeight = lineWeights.getSelectedIndex() + 1f;
+			
 				for (Figure figure : selection.figures()) {
-					history.execute(new StyleCommand(document, figure, new FigureStyle(color, lineThickness, false)));
+					history.execute(new StyleCommand(document, figure, new FigureStyle(color, lineWeight, false)));
 				}
 			});
 			toolbar.add(setStyle);

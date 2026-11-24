@@ -11,6 +11,17 @@ public class Triangle implements Figure {
 	private Point2[] vertices;
 	private FigureStyle style;
 
+	public record Data(Point2[] vertices, FigureStyle style) implements FigureData {
+		@Override
+		public Triangle toFigure() {
+			return new Triangle(this);
+		}
+	}
+
+	public Triangle(Data data) {
+		this(data.vertices()[0], data.vertices()[1], data.vertices()[2], data.style());
+	}
+
 	public Triangle(Point2 A, Point2 B, Point2 C) {
 		this(A, B, C, new FigureStyle(Color.BLACK, 1f, false));
 	}
@@ -31,7 +42,12 @@ public class Triangle implements Figure {
 		vertices[2] = C;
 		this.style = style;
 	}
-
+	
+	@Override 
+	public Data toData() {
+		return new Data(vertices, style);
+	}
+	
 	private double det(Point2 A, Point2 B, Point2 C) {
 		return A.x() * (B.y() - C.y()) - B.x() * (A.x() - C.x()) + C.x() * (A.y() - B.y());
 	}
