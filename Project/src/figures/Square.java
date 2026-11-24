@@ -53,4 +53,10 @@ public final class Square implements Figure {
 	public void rotate(double radians, Point2 pivot) {
 		rectangle.rotate(radians, pivot);
 	}
+
+	@Override
+	public void scale(double factor) {
+		rectangle.scale(factor);
+		
+	}
 }

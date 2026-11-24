@@ -62,5 +62,12 @@ public final class Circle implements Figure {
 		Point2 nextCenter = center.rotated(radians, pivot);
 		center = nextCenter;
 	}
+
+	@Override
+	public void scale(double factor) {
+		double nextRadius = radius * factor;
+		radius = nextRadius;
+		
+	}
 }
 

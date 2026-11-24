@@ -1,5 +1,7 @@
 package geometry;
 
+import java.util.Objects;
+
 /** Oföränderligt koordinatvärde, y växer nedåt på ritytan. */
 public record Point2(double x, double y) {
 	public Point2 {
@@ -44,5 +46,22 @@ public record Point2(double x, double y) {
 		
 		return new Point2(pivot.x + dx * cosine - dy * sine,
 				pivot.y + dx * sine + dy * cosine);
+	}
+	/**
+	 * Skalar en punkt utifrån en faktor
+	 * @param factor
+	 * @param center
+	 * @return ny punkt som ligger avstånd * faktorn från centerpunkten
+	 */
+	public Point2 scaled(double factor, Point2 center) {
+		Objects.requireNonNull(center, "center");
+		if (factor <= 0.0 || !Double.isFinite(factor)) {
+			throw new IllegalArgumentException("Skalningsfaktorn måste vara positiv");
+		}
+		double dx = this.x() - center.x();	//avstånd från mittpunkten
+		double dy = this.y() - center.y();
+		
+		return new Point2(center.x() + dx * factor,	
+				center.y() + dy * factor);
 	}
 }

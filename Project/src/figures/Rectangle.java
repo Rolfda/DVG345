@@ -99,4 +99,14 @@ public final class Rectangle implements Figure {
 			vertices[i] = next[i];
 		}
 	}
+
+	@Override
+	public void scale(double factor) {
+		Point2 center = getCenter();
+		Point2[] nextVertices = new Point2[vertices.length];
+		for (int i = 0; i < vertices.length; i++) {
+			nextVertices[i] = vertices[i].scaled(factor, center);
+		}
+		vertices = nextVertices;
+	}
 }

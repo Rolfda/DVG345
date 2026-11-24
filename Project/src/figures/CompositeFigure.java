@@ -77,4 +77,24 @@ public final class CompositeFigure implements Figure {
 			figure.rotate(radians, pivot);
 		}
 	}
+
+	/**
+	 * för att delarna ska hålla ihop skalas de först kring sitt eget centrum, 
+	 * och flyttas sedan så de stämmer överens med den sammansatta figurens centrum.
+	 */
+	@Override
+	public void scale(double factor) {
+		//TODO TransformChecks?
+		Point2 originalCenter = getCenter();
+		for (Figure figure : parts) {
+			Point2 oldCenter = figure.getCenter();
+			figure.scale(factor);
+			Point2 newCenter = oldCenter.scaled(factor, originalCenter);
+			double dx = newCenter.x() - figure.getCenter().x();
+			double dy = newCenter.y() - figure.getCenter().y();
+			figure.move(dx, dy);
+
+		}
+		
+	}
 }

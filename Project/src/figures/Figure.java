@@ -6,7 +6,7 @@ import style.FigureStyle;
 import java.util.List;
 
 /** Lab3 utökar figurkontraktet med rotation och gemensam åtkomst till barn. */
-public interface Figure extends Drawable, Movable, Rotatable {
+public interface Figure extends Drawable, Movable, Rotatable, Scalable {
 	Point2 getCenter();
 	void setStyle(FigureStyle style);
 	/**

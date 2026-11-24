@@ -89,6 +89,11 @@ public class PartsTest
     public void rotate(double radians) { throw new UnsupportedOperationException(); }
     public void rotate(double radians,Point2 pivot) { throw new UnsupportedOperationException(); }
     public void setStyle(FigureStyle style) { throw new UnsupportedOperationException(); }
+	@Override
+	public void scale(double factor) {
+		// TODO Auto-generated method stub
+		
+	}
     }
 
   @Test @DisplayName("Groups.ungroup använder Figure.parts även för andra Figure-implementationer")

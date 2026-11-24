@@ -83,4 +83,13 @@ public class Triangle implements Figure {
 			vertices[i] = next[i];
 		}
 	}
+
+	@Override
+	public void scale(double factor) {
+		Point2[] next = new Point2[3];
+		for (int i = 0; i < next.length; i++) {
+			next[i] = vertices[i].scaled(factor, getCenter());
+		}
+		vertices = next;
+	}
 }

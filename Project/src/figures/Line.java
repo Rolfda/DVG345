@@ -61,4 +61,13 @@ public final class Line implements Figure {
 		start = nextStart;
 		end = nextEnd;
 	}
+
+	@Override
+	public void scale(double factor) {
+		Point2 center = getCenter();
+		Point2 nextStart = start.scaled(factor, center);
+		Point2 nextEnd = end.scaled(factor, center);
+		start = nextStart;
+		end = nextEnd;
+	}
 }

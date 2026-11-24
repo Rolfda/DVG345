@@ -8,6 +8,7 @@ import tools.MoveTool;
 import tools.RectangleTool;
 import tools.LineTool;
 import tools.RotateTool;
+import tools.ScaleTool;
 import tools.SquareTool;
 import tools.TriangleTool;
 
@@ -117,6 +118,13 @@ public final class DrawingApp {
 						"Rotera: dra runt markerade figurers centrum; Shift-klick markerar flera. Esc avslutar.");
 			});
 			toolbar.add(rotate);
+			
+			JButton scale = new JButton("Skala");
+			scale.setToolTipText("Markera en figur eller grupp för att skala den");
+			scale.addActionListener(event -> {
+				panel.setTool(new ScaleTool(document, selection, history));	
+			});
+			toolbar.add(scale);
 
 			panel.setTool(new MoveTool(document, selection, history));
 			JFrame frame = new JFrame("DVG345 – Projekt");
