@@ -21,6 +21,7 @@ public class ScaleTool implements Tool {
 	private Figure target;
 	private Point2 last;
 	private Point2 start;
+	
 
 	public ScaleTool(DrawingDocument document, Selection selection, History history) {
 		this.document = document;
@@ -93,6 +94,9 @@ public class ScaleTool implements Tool {
 			double before = figureCenter.distance(start);
 			double after = figureCenter.distance(last);
 			if (before > 0 && after > 0) {
+				context.line(figureCenter.translated(-5, 0), figureCenter.translated(5, 0), new FigureStyle(Color.BLACK, 1f, false));
+				context.line(figureCenter.translated(0, -5), figureCenter.translated(0, 5), new FigureStyle(Color.BLACK, 1f, false));
+				context.line(figureCenter, last, new FigureStyle(Color.BLACK, 1f, false));
 				double factor = after / before;
 
 				target.draw(new DrawingContext() {
