@@ -13,7 +13,7 @@ public final class Circle implements Figure {
 	private Point2 center;
 	private FigureStyle style;
 
-	public record Data(Point2 center, double radius, FigureStyle style) implements FigureData {
+	public record Data(Point2 center, double radius, int rgb, float lineWeight) implements FigureData {
 		@Override
 		public Circle toFigure() {
 			return new Circle(this);
@@ -21,7 +21,7 @@ public final class Circle implements Figure {
 	}
 
 	public Circle(Data data) {
-		this(data.center(), data.radius());
+		this(data.center(), data.radius(), new FigureStyle(new Color(data.rgb()), data.lineWeight(), false));
 	}
 
 	/** Skapar cirkeln. Null och ogiltig radie ska avvisas. */
@@ -43,7 +43,7 @@ public final class Circle implements Figure {
 
 	@Override
 	public Data toData() {
-		return new Data(center, radius, style);
+		return new Data(center, radius, style.color().getRGB(), style.lineWeight());
 	}
 
 	@Override

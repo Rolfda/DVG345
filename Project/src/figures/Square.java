@@ -1,6 +1,7 @@
 package figures;
 
 import geometry.Point2;
+import java.awt.Color;
 import rendering.DrawingContext;
 import style.FigureStyle;
 import figures.Rectangle.Data;
@@ -26,7 +27,7 @@ public final class Square implements Figure {
 	}
 
 	public Square(Data data) {
-		this(data.vertices(), data.style());
+		this(data.vertices(), new FigureStyle(new Color(data.rgb()), data.lineWeight(), false));
 	}
 
 	@Override

@@ -13,7 +13,7 @@ public final class Line implements Figure {
 	private Point2 end;
 	private FigureStyle style;
 
-	public record Data(Point2 start, Point2 end, FigureStyle style) implements FigureData {
+	public record Data(Point2 start, Point2 end, int rgb, float lineWeight) implements FigureData {
 		@Override
 		public Line toFigure() {
 			return new Line(this);
@@ -38,7 +38,7 @@ public final class Line implements Figure {
 
 	@Override
 	public Data toData() {
-		return new Data(start, end, style);
+		return new Data(start, end, style.color().getRGB(), style.lineWeight());
 	}
 
 	@Override
