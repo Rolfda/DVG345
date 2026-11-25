@@ -50,13 +50,17 @@ public final class DrawingApp {
 			final JComboBox<String> shapes = new JComboBox<String>(new String[] {
 				"Cirkel", "Rektangel", "Kvadrat", "Linje", "Rätvinklig triangel", "Liksidig triangel" });
 			final JComboBox<String> colors = new JComboBox<String>(new String[] { "Svart", "Röd", "Grön", "Blå" });
-			final JComboBox<String> lineWeights = new JComboBox<String>(new String[] { "1", "2", "3", "4", "5" });
+
+			
+			final SpinnerModel spinnerModel =
+				    new SpinnerNumberModel(2, 1, 100, 1);
+				final JSpinner spinner = new JSpinner(spinnerModel);
 			sideToolBar.add(new JLabel("Figur:"));
 			sideToolBar.add(shapes);
 			sideToolBar.add(new JLabel("Färg"));
 			sideToolBar.add(colors);
-			sideToolBar.add(new JLabel("Kanttjocklek"));
-			sideToolBar.add(lineWeights);
+			sideToolBar.add(new JLabel("Linjetjocklek"));
+			sideToolBar.add(spinner);
 			JPanel controls = new JPanel(new BorderLayout(8, 12));
 			controls.add(sideToolBar, BorderLayout.NORTH);
 
@@ -96,10 +100,9 @@ public final class DrawingApp {
 				case 3 -> colorStatus.setText("Färg: Blå");
 				}
 			});
-			lineWeights.addActionListener(event -> {
-				lineWeightStatus.setText("Tjocklek " + (lineWeights.getSelectedIndex() + 1));
+			spinner.addChangeListener(event ->{
+				lineWeightStatus.setText("Tjocklek: " + spinner.getValue());
 			});
-
 			JButton move = new JButton("Flytta / markera");
 
 			move.addActionListener(event -> {
@@ -171,7 +174,7 @@ public final class DrawingApp {
 				case 3 -> color = Color.BLUE;
 				}
 
-				lineWeight = lineWeights.getSelectedIndex() + 1f;
+				lineWeight = ((Number) spinner.getValue()).floatValue();
 			
 				for (Figure figure : selection.figures()) {
 					history.execute(new StyleCommand(document, figure, new FigureStyle(color, lineWeight, false)));
@@ -185,7 +188,7 @@ public final class DrawingApp {
 			frame.add(toolbar, BorderLayout.NORTH);
 			frame.add(panel, BorderLayout.CENTER);
 			frame.add(statusPanel, BorderLayout.SOUTH);
-
+			((JComponent) frame.getContentPane()).setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 0));
 			frame.add(controls, BorderLayout.WEST);
 			frame.pack();
 			frame.setLocationByPlatform(true);
