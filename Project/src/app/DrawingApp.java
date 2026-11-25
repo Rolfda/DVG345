@@ -19,6 +19,8 @@ import java.awt.GridLayout;
 
 import javax.swing.*;
 import commands.History;
+import commands.RotateCommand;
+import commands.ScaleCommand;
 import commands.StyleCommand;
 import figures.Figure;
 import commands.GroupCommand;
@@ -36,11 +38,12 @@ public final class DrawingApp {
 			var panel = new DrawingPanel(document, selection);
 			var history = new History();
 			var toolbar = new JPanel();
-			var statusPanel = new JPanel(new GridLayout(3, 1));
+			var statusPanel = new JPanel(new GridLayout(3, 1));	
 			var status = new JLabel("Verktyg: Flytta");
 			var colorStatus = new JLabel("Färg: Svart");
 			var lineWeightStatus = new JLabel("Tjocklek 1");
-			var sideToolBar = new JPanel(new GridLayout(3,2,8,8));
+			var sideToolBar = new JPanel(new GridLayout(5,2,8,8));
+			
 			
 			statusPanel.add(status);
 			statusPanel.add(colorStatus);
@@ -57,9 +60,36 @@ public final class DrawingApp {
 			sideToolBar.add(colors);
 			sideToolBar.add(new JLabel("Kanttjocklek"));
 			sideToolBar.add(lineWeights);
+			
+		
 			JPanel controls = new JPanel(new BorderLayout(8, 12));
 			controls.add(sideToolBar, BorderLayout.NORTH);
-
+			
+			sideToolBar.add(new JLabel("Skalning"));
+			final JTextField scaleField = new JTextField("Faktor", 0);
+			scaleField.addActionListener(event -> {
+				double factor = Double.parseDouble(scaleField.getText().trim());
+				panel.cancelGesture();
+				for (Figure figure : selection.figures()) {
+					history.execute(new ScaleCommand(document, figure, factor));
+				}
+				panel.repaint();
+			});
+			sideToolBar.add(scaleField);
+			
+			sideToolBar.add(new JLabel("Rotation"));
+			final JTextField rotateField = new JTextField("Grader", 0);
+			rotateField.addActionListener(event -> {
+				double degrees = Double.parseDouble(rotateField.getText().trim());
+				double angle = Math.toRadians(degrees);
+				panel.cancelGesture();
+				for (Figure figure : selection.figures()) {
+					history.execute(new RotateCommand(document, figure, angle));
+				}
+				panel.repaint();
+			});
+			sideToolBar.add(rotateField);
+			
 			shapes.addActionListener(event -> {
 				switch (shapes.getSelectedIndex()) {
 				case 0 -> {
@@ -99,6 +129,10 @@ public final class DrawingApp {
 			lineWeights.addActionListener(event -> {
 				lineWeightStatus.setText("Tjocklek " + (lineWeights.getSelectedIndex() + 1));
 			});
+			
+	
+			
+			
 
 			JButton move = new JButton("Flytta / markera");
 
@@ -159,7 +193,8 @@ public final class DrawingApp {
 				panel.setTool(new ScaleTool(document, selection, history));	
 			});
 			toolbar.add(scale);
-
+			
+	
 			JButton setStyle = new JButton("Change style");
 			setStyle.addActionListener(event -> {
 				Color color = Color.BLACK;
