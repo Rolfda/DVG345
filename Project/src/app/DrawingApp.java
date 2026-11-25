@@ -40,8 +40,7 @@ public final class DrawingApp {
 			var status = new JLabel("Verktyg: Flytta");
 			var colorStatus = new JLabel("Färg: Svart");
 			var lineWeightStatus = new JLabel("Tjocklek 1");
-			var style = new JLabel("Style");
-			var sideToolBar = new JPanel();
+			var sideToolBar = new JPanel(new GridLayout(3,2,8,8));
 			
 			statusPanel.add(status);
 			statusPanel.add(colorStatus);
@@ -56,6 +55,7 @@ public final class DrawingApp {
 			sideToolBar.add(shapes);
 			sideToolBar.add(new JLabel("Färg"));
 			sideToolBar.add(colors);
+			sideToolBar.add(new JLabel("Kanttjocklek"));
 			sideToolBar.add(lineWeights);
 			JPanel controls = new JPanel(new BorderLayout(8, 12));
 			controls.add(sideToolBar, BorderLayout.NORTH);
@@ -178,7 +178,6 @@ public final class DrawingApp {
 				}
 			});
 			toolbar.add(setStyle);
-			toolbar.add(style);
 
 			panel.setTool(new MoveTool(document, selection, history));
 			JFrame frame = new JFrame("DVG345 – Projekt");
@@ -187,7 +186,7 @@ public final class DrawingApp {
 			frame.add(panel, BorderLayout.CENTER);
 			frame.add(statusPanel, BorderLayout.SOUTH);
 
-			frame.add(sideToolBar, BorderLayout.WEST);
+			frame.add(controls, BorderLayout.WEST);
 			frame.pack();
 			frame.setLocationByPlatform(true);
 			frame.setVisible(true);
