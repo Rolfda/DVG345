@@ -23,7 +23,7 @@ public class RectangleCodec implements FigureCodec<Rectangle.Data> {
 		}
 
 		json.add("vertices", vertices);
-		json.addProperty("color", value.rgb());
+		json.addProperty("rgb", value.rgb());
 		json.addProperty("line weight", value.lineWeight());
 		return json;
 	}

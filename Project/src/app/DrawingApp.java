@@ -2,6 +2,7 @@ package app;
 
 import model.DrawingDocument;
 import model.Selection;
+import persistence.*;
 import style.FigureStyle;
 import tools.CircleTool;
 import tools.EquilateralTriangleTool;
@@ -16,8 +17,14 @@ import tools.TriangleTool;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
+import java.io.IOException;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.*;
+import javax.swing.filechooser.FileSystemView;
+
 import commands.History;
 import commands.RotateCommand;
 import commands.ScaleCommand;
@@ -33,31 +40,38 @@ public final class DrawingApp {
 
 	public static void main(String[] args) {
 		SwingUtilities.invokeLater(() -> {
+			List<FigureCodec<?>> codecs = new ArrayList<>();
+			codecs.add(new CircleCodec());
+			codecs.add(new LineCodec());
+			codecs.add(new RectangleCodec());
+			codecs.add(new TriangleCodec());
+
+			var mapper = new FigureMapper(codecs);
+			var drawingStore = new JsonDrawingStore(mapper);
+
+			//var mapper = new FigureMapper()
 			var document = new DrawingDocument(DemoContent.create());
 			var selection = new Selection();
 			var panel = new DrawingPanel(document, selection);
 			var history = new History();
 			var toolbar = new JPanel();
-			var statusPanel = new JPanel(new GridLayout(3, 1));	
+			var statusPanel = new JPanel(new GridLayout(3, 1));
 			var status = new JLabel("Verktyg: Flytta");
 			var colorStatus = new JLabel("Färg: Svart");
 			var lineWeightStatus = new JLabel("Tjocklek 1");
-			var sideToolBar = new JPanel(new GridLayout(5,2,8,8));
-			
-			
+			var sideToolBar = new JPanel(new GridLayout(5, 2, 8, 8));
+
 			statusPanel.add(status);
 			statusPanel.add(colorStatus);
 			statusPanel.add(lineWeightStatus);
 			statusPanel.setVisible(true);
 
 			final JComboBox<String> shapes = new JComboBox<String>(new String[] {
-				"Cirkel", "Rektangel", "Kvadrat", "Linje", "Rätvinklig triangel", "Liksidig triangel" });
+					"Cirkel", "Rektangel", "Kvadrat", "Linje", "Rätvinklig triangel", "Liksidig triangel" });
 			final JComboBox<String> colors = new JComboBox<String>(new String[] { "Svart", "Röd", "Grön", "Blå" });
 
-			
-			final SpinnerModel spinnerModel =
-				    new SpinnerNumberModel(2, 1, 100, 1);
-				final JSpinner spinner = new JSpinner(spinnerModel);
+			final SpinnerModel spinnerModel = new SpinnerNumberModel(2, 1, 100, 1);
+			final JSpinner spinner = new JSpinner(spinnerModel);
 			sideToolBar.add(new JLabel("Figur:"));
 			sideToolBar.add(shapes);
 			sideToolBar.add(new JLabel("Färg"));
@@ -66,7 +80,7 @@ public final class DrawingApp {
 			sideToolBar.add(spinner);
 			JPanel controls = new JPanel(new BorderLayout(8, 12));
 			controls.add(sideToolBar, BorderLayout.NORTH);
-			
+
 			sideToolBar.add(new JLabel("Skalning"));
 			final JTextField scaleField = new JTextField("Faktor", 0);
 			scaleField.addActionListener(event -> {
@@ -78,7 +92,7 @@ public final class DrawingApp {
 				panel.repaint();
 			});
 			sideToolBar.add(scaleField);
-			
+
 			sideToolBar.add(new JLabel("Rotation"));
 			final JTextField rotateField = new JTextField("Grader", 0);
 			rotateField.addActionListener(event -> {
@@ -91,44 +105,44 @@ public final class DrawingApp {
 				panel.repaint();
 			});
 			sideToolBar.add(rotateField);
-			
+
 			shapes.addActionListener(event -> {
 				switch (shapes.getSelectedIndex()) {
-				case 0 -> {
-					panel.setTool(new CircleTool(document, history));
-					status.setText("Verktyg: Cirkel");
-				}
-				case 1 -> {
-					panel.setTool(new RectangleTool(document, history));
-					status.setText("Verktyg: Rektangel");
-				}
-				case 2 -> {
-					panel.setTool(new SquareTool(document, history));
-					status.setText("Verktyg: Kvadrat");
-				}
-				case 3 -> {
-					panel.setTool(new LineTool(document, history));
-					status.setText("Verktyg: Linje");
-				}
-				case 4 -> {
-					panel.setTool(new TriangleTool(document, history));
-					status.setText("Verktyg: Rätvinklig triangel");
-				}
-				case 5 -> {
-					panel.setTool(new EquilateralTriangleTool(document, history));
-					status.setText("Verktyg: Likvinklig triangel");
-				}
+					case 0 -> {
+						panel.setTool(new CircleTool(document, history));
+						status.setText("Verktyg: Cirkel");
+					}
+					case 1 -> {
+						panel.setTool(new RectangleTool(document, history));
+						status.setText("Verktyg: Rektangel");
+					}
+					case 2 -> {
+						panel.setTool(new SquareTool(document, history));
+						status.setText("Verktyg: Kvadrat");
+					}
+					case 3 -> {
+						panel.setTool(new LineTool(document, history));
+						status.setText("Verktyg: Linje");
+					}
+					case 4 -> {
+						panel.setTool(new TriangleTool(document, history));
+						status.setText("Verktyg: Rätvinklig triangel");
+					}
+					case 5 -> {
+						panel.setTool(new EquilateralTriangleTool(document, history));
+						status.setText("Verktyg: Likvinklig triangel");
+					}
 				}
 			});
 			colors.addActionListener(event -> {
 				switch (colors.getSelectedIndex()) {
-				case 0 -> colorStatus.setText("Färg: Svart");
-				case 1 -> colorStatus.setText("Färg: Röd");
-				case 2 -> colorStatus.setText("Färg: Grön");
-				case 3 -> colorStatus.setText("Färg: Blå");
+					case 0 -> colorStatus.setText("Färg: Svart");
+					case 1 -> colorStatus.setText("Färg: Röd");
+					case 2 -> colorStatus.setText("Färg: Grön");
+					case 3 -> colorStatus.setText("Färg: Blå");
 				}
 			});
-			spinner.addChangeListener(event ->{
+			spinner.addChangeListener(event -> {
 				lineWeightStatus.setText("Tjocklek: " + spinner.getValue());
 			});
 			JButton move = new JButton("Flytta / markera");
@@ -183,33 +197,71 @@ public final class DrawingApp {
 						"Rotera: dra runt markerade figurers centrum; Shift-klick markerar flera. Esc avslutar.");
 			});
 			toolbar.add(rotate);
-			
+
 			JButton scale = new JButton("Skala");
 			scale.setToolTipText("Markera en figur eller grupp för att skala den");
 			scale.addActionListener(event -> {
-				panel.setTool(new ScaleTool(document, selection, history));	
+				panel.setTool(new ScaleTool(document, selection, history));
 			});
 			toolbar.add(scale);
-			
-	
+
 			JButton setStyle = new JButton("Change style");
 			setStyle.addActionListener(event -> {
 				Color color = Color.BLACK;
 				float lineWeight = 1f;
 				switch (colors.getSelectedIndex()) {
-				case 0 -> color = Color.BLACK;
-				case 1 -> color = Color.RED;
-				case 2 -> color = Color.GREEN;
-				case 3 -> color = Color.BLUE;
+					case 0 -> color = Color.BLACK;
+					case 1 -> color = Color.RED;
+					case 2 -> color = Color.GREEN;
+					case 3 -> color = Color.BLUE;
 				}
 
 				lineWeight = ((Number) spinner.getValue()).floatValue();
-			
+
 				for (Figure figure : selection.figures()) {
 					history.execute(new StyleCommand(document, figure, new FigureStyle(color, lineWeight, false)));
 				}
 			});
 			toolbar.add(setStyle);
+
+			JButton open = new JButton("open");
+			JButton save = new JButton("save");
+
+			var l = new JLabel("no file selected");
+
+			save.addActionListener(event -> {
+				JFileChooser j = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
+				int r = j.showSaveDialog(null);
+
+				// if the user selects a file
+				if (r == JFileChooser.APPROVE_OPTION) {
+					try {
+						drawingStore.save(Paths.get(j.getSelectedFile().getAbsolutePath()), document.figures());
+					} catch (IOException e) {
+
+					}
+				}
+
+				else
+					l.setText("the user cancelled the operation");
+			});
+
+			open.addActionListener(event -> {
+				JFileChooser j = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
+				int r = j.showOpenDialog(null);
+				if (r == JFileChooser.APPROVE_OPTION) {
+					try {
+						document.replace(drawingStore.load(Paths.get(j.getSelectedFile().getAbsolutePath())));
+					} catch (IOException e) {
+						l.setText(e.getLocalizedMessage());
+					}
+				} else
+					l.setText("the user cancelled the operation");
+			});
+
+			toolbar.add(open);
+			toolbar.add(save);
+			toolbar.add(l);
 
 			panel.setTool(new MoveTool(document, selection, history));
 			JFrame frame = new JFrame("DVG345 – Projekt");
