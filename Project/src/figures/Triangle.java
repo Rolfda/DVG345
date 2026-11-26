@@ -11,7 +11,7 @@ public class Triangle implements Figure {
 	private Point2[] vertices;
 	private FigureStyle style;
 
-	public record Data(Point2[] vertices, FigureStyle style) implements FigureData {
+	public record Data(Point2[] vertices, int rgb, float lineWeight) implements FigureData {
 		@Override
 		public Triangle toFigure() {
 			return new Triangle(this);
@@ -19,7 +19,8 @@ public class Triangle implements Figure {
 	}
 
 	public Triangle(Data data) {
-		this(data.vertices()[0], data.vertices()[1], data.vertices()[2], data.style());
+		this(data.vertices()[0], data.vertices()[1], data.vertices()[2],
+		new FigureStyle(new Color(data.rgb()), data.lineWeight(), false));
 	}
 
 	public Triangle(Point2 A, Point2 B, Point2 C) {
@@ -45,7 +46,7 @@ public class Triangle implements Figure {
 	
 	@Override 
 	public Data toData() {
-		return new Data(vertices, style);
+		return new Data(vertices, style.color().getRGB(), style.lineWeight());
 	}
 	
 	private double det(Point2 A, Point2 B, Point2 C) {

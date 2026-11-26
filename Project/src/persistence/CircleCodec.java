@@ -16,7 +16,7 @@ public final class CircleCodec implements  FigureCodec<Circle.Data> {
 		var json = new JsonObject();
 		json.add("center", PointJson.write(value.center()));
 		json.addProperty("radius", value.radius());
-		json.addProperty("color", value.rgb());
+		json.addProperty("rgb", value.rgb());
 		json.addProperty("line weight", value.lineWeight());
 		return json;
 	}

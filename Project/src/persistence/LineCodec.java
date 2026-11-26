@@ -16,7 +16,7 @@ public final class LineCodec implements FigureCodec<Line.Data> {
 		var json = new JsonObject();
 		json.add("start", PointJson.write(value.start()));
 		json.add("end", PointJson.write(value.end()));
-		json.addProperty("color", value.rgb());
+		json.addProperty("rgb", value.rgb());
 		json.addProperty("line weight", value.lineWeight());
 		return json;
 	}

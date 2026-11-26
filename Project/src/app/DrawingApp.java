@@ -83,7 +83,7 @@ public final class DrawingApp {
 			final JTextField rotateField = new JTextField("Grader", 0);
 			rotateField.addActionListener(event -> {
 				double degrees = Double.parseDouble(rotateField.getText().trim());
-				double angle = Math.toRadians(degrees);
+				double angle = Math.toRadians(-degrees);
 				panel.cancelGesture();
 				for (Figure figure : selection.figures()) {
 					history.execute(new RotateCommand(document, figure, angle));
