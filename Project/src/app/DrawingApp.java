@@ -223,46 +223,6 @@ public final class DrawingApp {
 			});
 			toolbar.add(setStyle);
 
-			JButton open = new JButton("open");
-			JButton save = new JButton("save");
-
-			var fileLabel = new JLabel("no file selected");
-
-			save.addActionListener(event -> {
-				JFileChooser j = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
-				int r = j.showSaveDialog(null);
-
-				// if the user selects a file
-				if (r == JFileChooser.APPROVE_OPTION) {
-					try {
-						drawingStore.save(Paths.get(j.getSelectedFile().getAbsolutePath()), document.figures());
-						fileLabel.setText("Sparad!");
-					} catch (IOException e) {
-						fileLabel.setText(e.getLocalizedMessage());
-					}
-				}
-
-				else
-					fileLabel.setText("the user cancelled the operation");
-			});
-
-			open.addActionListener(event -> {
-				JFileChooser j = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
-				int r = j.showOpenDialog(null);
-				if (r == JFileChooser.APPROVE_OPTION) {
-					try {
-						document.replace(drawingStore.load(Paths.get(j.getSelectedFile().getAbsolutePath())));
-					} catch (IOException e) {
-						fileLabel.setText(e.getLocalizedMessage());
-					}
-				} else
-					fileLabel.setText("the user cancelled the operation");
-			});
-
-			toolbar.add(open);
-			toolbar.add(save);
-			toolbar.add(fileLabel);
-
 			panel.setTool(new MoveTool(document, selection, history));
 			JFrame frame = new JFrame("DVG345 – Projekt");
 			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -275,7 +235,48 @@ public final class DrawingApp {
 			frame.setLocationByPlatform(true);
 			frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
 			frame.setVisible(true);
+
+			var unsavedIndicator = new JLabel("");
+			document.addListener(() -> {
+				unsavedIndicator.setText("* Unsaved changes");
+				frame.setTitle("DVG345 – Projekt *");
+			});
+
+			JButton open = new JButton("open");
+			JButton save = new JButton("save");
+
+			save.addActionListener(event -> {
+				var fileChooser = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
+				int r = fileChooser.showSaveDialog(null);
+
+				if (r == JFileChooser.APPROVE_OPTION) {
+					try {
+						drawingStore.save(Paths.get(fileChooser.getSelectedFile().getAbsolutePath()), document.figures());
+						unsavedIndicator.setText("");
+						frame.setTitle("DVG345 – Projekt");
+					} catch (IOException e) {
+						unsavedIndicator.setText(e.getLocalizedMessage());
+					}
+				}
+			});
+
+			open.addActionListener(event -> {
+				var fileChooser = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
+				int r = fileChooser.showOpenDialog(null);
+				if (r == JFileChooser.APPROVE_OPTION) {
+					try {
+						document.replace(drawingStore.load(Paths.get(fileChooser.getSelectedFile().getAbsolutePath())));
+						unsavedIndicator.setText("");
+						frame.setTitle("DVG345 – Projekt");
+					} catch (IOException e) {
+						unsavedIndicator.setText(e.getLocalizedMessage());
+					}
+				}
+			});
+
+			toolbar.add(open);
+			toolbar.add(save);
+			toolbar.add(unsavedIndicator);
 		});
 	}
-
 }

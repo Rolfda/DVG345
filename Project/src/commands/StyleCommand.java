@@ -1,6 +1,5 @@
 package commands;
 
-import java.util.List;
 import figures.Figure;
 import model.DrawingDocument;
 import style.FigureStyle;
