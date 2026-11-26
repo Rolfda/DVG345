@@ -45,12 +45,12 @@ public final class DrawingApp {
 			codecs.add(new LineCodec());
 			codecs.add(new RectangleCodec());
 			codecs.add(new TriangleCodec());
+			codecs.add(new GroupCodec());
 
+			var figures = new ArrayList<Figure>();
 			var mapper = new FigureMapper(codecs);
 			var drawingStore = new JsonDrawingStore(mapper);
-
-			//var mapper = new FigureMapper()
-			var document = new DrawingDocument(DemoContent.create());
+			var document = new DrawingDocument(figures);
 			var selection = new Selection();
 			var panel = new DrawingPanel(document, selection);
 			var history = new History();
@@ -145,13 +145,12 @@ public final class DrawingApp {
 			spinner.addChangeListener(event -> {
 				lineWeightStatus.setText("Tjocklek: " + spinner.getValue());
 			});
-			JButton move = new JButton("Flytta / markera");
 
+			JButton move = new JButton("Flytta / markera");
 			move.addActionListener(event -> {
 				panel.setTool(new MoveTool(document, selection, history));
 				status.setText("Verktyg: Flytta");
 			});
-
 			toolbar.add(move);
 
 			JButton group = new JButton("Gruppera");
@@ -227,7 +226,7 @@ public final class DrawingApp {
 			JButton open = new JButton("open");
 			JButton save = new JButton("save");
 
-			var l = new JLabel("no file selected");
+			var fileLabel = new JLabel("no file selected");
 
 			save.addActionListener(event -> {
 				JFileChooser j = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
@@ -237,13 +236,14 @@ public final class DrawingApp {
 				if (r == JFileChooser.APPROVE_OPTION) {
 					try {
 						drawingStore.save(Paths.get(j.getSelectedFile().getAbsolutePath()), document.figures());
+						fileLabel.setText("Sparad!");
 					} catch (IOException e) {
-
+						fileLabel.setText(e.getLocalizedMessage());
 					}
 				}
 
 				else
-					l.setText("the user cancelled the operation");
+					fileLabel.setText("the user cancelled the operation");
 			});
 
 			open.addActionListener(event -> {
@@ -253,15 +253,15 @@ public final class DrawingApp {
 					try {
 						document.replace(drawingStore.load(Paths.get(j.getSelectedFile().getAbsolutePath())));
 					} catch (IOException e) {
-						l.setText(e.getLocalizedMessage());
+						fileLabel.setText(e.getLocalizedMessage());
 					}
 				} else
-					l.setText("the user cancelled the operation");
+					fileLabel.setText("the user cancelled the operation");
 			});
 
 			toolbar.add(open);
 			toolbar.add(save);
-			toolbar.add(l);
+			toolbar.add(fileLabel);
 
 			panel.setTool(new MoveTool(document, selection, history));
 			JFrame frame = new JFrame("DVG345 – Projekt");
@@ -273,6 +273,7 @@ public final class DrawingApp {
 			frame.add(controls, BorderLayout.WEST);
 			frame.pack();
 			frame.setLocationByPlatform(true);
+			frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
 			frame.setVisible(true);
 		});
 	}

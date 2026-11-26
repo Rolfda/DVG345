@@ -35,13 +35,14 @@ public final class DemoContent {
 		List<Figure> f2 = new ArrayList<>();
 		f2.add(cfig);
 		f2.add(x);
-		return List.of()
-/* 			new Line(new Point2(70, 80), new Point2(300, 80)),
+		return List.of(
+			new Line(new Point2(70, 80), new Point2(300, 80)),
 			new Line(new Point2(70, 80), new Point2(70, 260)),
 			new Circle(new Point2(250, 250), 50),
 			new Rectangle(new Point2(100, 100), 100, 60, new FigureStyle(Color.BLUE, 1f, false)),
 			new Square(new Point2(400, 400), 70),
 			new Triangle(new Point2(450,150 ), new Point2(450, 300), new Point2(700, 175), new FigureStyle(Color.GREEN, 10f, false)),
 			new Triangle(new Point2(0, 0), new Point2(50, 40), new Point2(40, 140)),
-			new CompositeFigure(f2)) */;}
+			new CompositeFigure(f2));
+		}
 }

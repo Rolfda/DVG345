@@ -32,7 +32,7 @@ public final class Circle implements Figure {
 	public Circle(Point2 center, double radius, FigureStyle style) {
 		Objects.requireNonNull(center);
 		Objects.requireNonNull(style);
-		if (!Double.isFinite(radius) || radius <= 0 ) {
+		if (!Double.isFinite(radius) || radius <= 0) {
 			throw new IllegalArgumentException("Radie måste vara positiv och ändlig.");
 		}
 
@@ -56,25 +56,29 @@ public final class Circle implements Figure {
 		return center;
 	}
 
+	public FigureStyle getStyle() {
+		return style;
+	}
+
 	@Override
 	public void setStyle(FigureStyle style) {
 		Objects.requireNonNull(style);
 		this.style = style;
 	}
-	
+
 	@Override
 	public void move(double dx, double dy) {
 		Point2 nextCenter = center.translated(dx, dy);
 		center = nextCenter;
 	}
 
-	@Override 
-	public void rotate(double radians){
+	@Override
+	public void rotate(double radians) {
 		rotate(radians, center);
 	}
-	
-	@Override 
-	public void rotate(double radians, Point2 pivot){
+
+	@Override
+	public void rotate(double radians, Point2 pivot) {
 		Point2 nextCenter = center.rotated(radians, pivot);
 		center = nextCenter;
 	}
@@ -83,7 +87,6 @@ public final class Circle implements Figure {
 	public void scale(double factor) {
 		double nextRadius = radius * factor;
 		radius = nextRadius;
-		
+
 	}
 }
-

@@ -1,5 +1,6 @@
 package commands;
 
+import java.util.List;
 import figures.Figure;
 import model.DrawingDocument;
 import style.FigureStyle;
@@ -17,14 +18,14 @@ public class StyleCommand implements Command {
 		before = style;
 		after = style;
 	}
-	
-	@Override 
+
+	@Override
 	public void execute() {
 		figure.setStyle(after);
 		document.changed();
 	}
 
-	@Override 
+	@Override
 	public void undo() {
 		figure.setStyle(before);
 		document.changed();
