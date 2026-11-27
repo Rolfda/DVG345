@@ -206,7 +206,7 @@ public final class DrawingApp {
 			});
 			toolbar.add(scale);
 
-			JButton setStyle = new JButton("Change style");
+			JButton setStyle = new JButton("Byt stil");
 			setStyle.addActionListener(event -> {
 				Color color = Color.BLACK;
 				float lineWeight = 1f;
@@ -281,7 +281,7 @@ public final class DrawingApp {
 			toolbar.add(save);
 			toolbar.add(unsavedIndicator);
 
-				frame.addWindowListener(new WindowAdapter() {
+			frame.addWindowListener(new WindowAdapter() {
 				@Override 
 				public void windowClosing(WindowEvent event) {
 					boolean hasUnsavedChanges = !unsavedIndicator.getText().isEmpty();

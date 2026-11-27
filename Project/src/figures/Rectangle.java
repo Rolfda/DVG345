@@ -55,8 +55,10 @@ public final class Rectangle implements Figure {
 		for (Point2 point2 : vertices) {
 			Objects.requireNonNull(point2);
 		}
-		if (!(vertices.length == 4) || vertices[0].x() == vertices[1].x() || vertices[0].y() == vertices[3].y()) {
-			throw new IllegalArgumentException("invalid rectangle");
+		if (!(vertices.length == 4) || vertices[0].x() == vertices[1].x() || vertices[0].y() == vertices[3].y() ||
+				((vertices[0].x() - vertices[1].x() != vertices[3].x() - vertices[2].x()) || 
+				(vertices[0].y() - vertices[3].y() != vertices[1].y() - vertices[2].y()))) {
+				throw new IllegalArgumentException("invalid rectangle");
 		}
 
 		this.vertices = new Point2[4];
