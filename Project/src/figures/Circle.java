@@ -55,11 +55,7 @@ public final class Circle implements Figure {
 	public Point2 getCenter() {
 		return center;
 	}
-
-	public FigureStyle getStyle() {
-		return style;
-	}
-
+	
 	@Override
 	public void setStyle(FigureStyle style) {
 		Objects.requireNonNull(style);
