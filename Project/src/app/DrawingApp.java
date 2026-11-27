@@ -17,6 +17,8 @@ import tools.TriangleTool;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -225,7 +227,7 @@ public final class DrawingApp {
 
 			panel.setTool(new MoveTool(document, selection, history));
 			JFrame frame = new JFrame("DVG345 – Projekt");
-			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+			frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 			frame.add(toolbar, BorderLayout.NORTH);
 			frame.add(panel, BorderLayout.CENTER);
 			frame.add(statusPanel, BorderLayout.SOUTH);
@@ -242,8 +244,8 @@ public final class DrawingApp {
 				frame.setTitle("DVG345 – Projekt *");
 			});
 
-			JButton open = new JButton("open");
-			JButton save = new JButton("save");
+			JButton open = new JButton("öppna");
+			JButton save = new JButton("spara");
 
 			save.addActionListener(event -> {
 				var fileChooser = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
@@ -268,6 +270,7 @@ public final class DrawingApp {
 						document.replace(drawingStore.load(Paths.get(fileChooser.getSelectedFile().getAbsolutePath())));
 						unsavedIndicator.setText("");
 						frame.setTitle("DVG345 – Projekt");
+						history.clearHistory();
 					} catch (IOException e) {
 						unsavedIndicator.setText(e.getLocalizedMessage());
 					}
@@ -277,6 +280,41 @@ public final class DrawingApp {
 			toolbar.add(open);
 			toolbar.add(save);
 			toolbar.add(unsavedIndicator);
+
+				frame.addWindowListener(new WindowAdapter() {
+				@Override 
+				public void windowClosing(WindowEvent event) {
+					boolean hasUnsavedChanges = !unsavedIndicator.getText().isEmpty();
+
+					if (!hasUnsavedChanges) {
+						System.exit(0);
+						return;
+					}
+
+					String[] options = {"Spara", "Spara inte", "Avbryt"};
+
+					int choice = JOptionPane.showOptionDialog(
+						frame,
+						"Det finns osparade ändringar, vad vill du göra?",
+						"Osparade ändringar",
+						JOptionPane.DEFAULT_OPTION,
+						JOptionPane.WARNING_MESSAGE,
+						null,
+						options,
+						options[0]);
+
+					if (choice == 0) {
+						save.doClick();
+						if (!unsavedIndicator.getText().isEmpty()) {
+							return; //Save canceled
+						}
+					} else if (choice !=1) {
+						return;
+					}
+
+					System.exit(0);
+				}
+			});
 		});
 	}
 }

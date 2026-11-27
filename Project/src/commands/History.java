@@ -32,6 +32,11 @@ public final class History {
 		undoStack.push(command);
 	}
 
+	public void clearHistory() {
+		undoStack.clear();
+		redoStack.clear();
+	}
+
 	public int undoCount() {
 		return undoStack.size();
 	}
